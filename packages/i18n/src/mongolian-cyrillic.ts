@@ -28,7 +28,7 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
   '+ Add value field': '+ Үнийн талбар нэмэх',
   '+ Series': '+ цуврал',
   '+ lines that come back, − lines that go away if you go back':
-    '+ буцаж ирэх мөрүүд, - буцаж явбал алга болох мөрүүд',
+    '+ сэргээгдэх мөрүүд, − өмнөх хувилбарыг сэргээхэд хасагдах мөрүүд',
   '+{count} lines': '+{count} мөр',
   '+{count} more': '+{count} илүү',
   '.{ext} files are not supported': '.{ext} файлууд дэмжигдэхгүй',
@@ -3676,7 +3676,7 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
     'Лицензийн төлбөр, зар сурталчилгаа, усан тэмдэг байхгүй.',
   'There is no hourly limit, so a program can send as many requests as it likes, image generation included, and they may carry the whole text of a document and images of its pages. Neither company recommends letting a program use your subscription automatically, and your account may be restricted.':
     'Цагийн хязгаар байхгүй тул программ зураг үүсгэх хүсэлт зэрэг хүсэлтийг хэдэн ч удаа илгээж болно. Хүсэлтэд баримтын бүтэн текст болон хуудасны зураг багтаж болно. Хоёр компани захиалгыг программаар автоматаар ашиглуулахыг зөвлөдөггүй бөгөөд таны бүртгэлд хязгаарлалт тавьж болзошгүй.',
-  'There is no memory to tidy up.': 'Өмхийлөх санах ой байхгүй.',
+  'There is no memory to tidy up.': 'Цэгцлэх санах ой алга.',
   'There is no text to translate on the chosen pages.':
     'Эдгээр хуудасуудад орчуулах текст байхгүй.',
   'There is nothing to write': 'Бичэх зүйл байхгүй',
