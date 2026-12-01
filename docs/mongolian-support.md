@@ -43,6 +43,8 @@ npm run check:help-langs
 
 The `first-steps` topic added on 2026-11-28 guides readers through six tasks with visible checkpoints. It covers the window, the globe menu, creating and saving a document, setting the vertical writing direction in Docs, exporting a PDF and using tabs. The Cyrillic edition names the localized controls and includes the English names in parentheses. Both Mongolian editions still need native-speaker review.
 
+In Cyrillic help, the Getting started group is «Ашиглаж эхлэх». The Quick start article and the Home section use «Түргэн эхлүүлэх». In prose, the guide can be called «Түргэн эхлүүлэх заавар».
+
 The 2026-11-27 inventory matched 3,785 of 8,010 Cyrillic messages, with 4,225 missing and no invalid placeholders or shortcuts. It matched 226 of 8,026 traditional-script messages. The Cyrillic completeness check is available locally. A passing coverage gate in CI requires the remaining translations.
 
 If an article is unavailable, the app shows the horizontal English article with a notice. The bundled HWP studio, draw.io and Univer UI packs lack a Cyrillic Mongolian edition. Their own menus and dialogs use English when the app starts in Cyrillic Mongolian. Univer also returns to its English pack when switching to Cyrillic from another language. Operating-system dialogs use the system's language.

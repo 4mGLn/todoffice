@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use «Ашиглаж эхлэх» for the Mongolian Cyrillic Getting started help group and «Түргэн эхлүүлэх» for the Quick start article and Home section.
+
 - Expand the Mongolian Cyrillic interface preview across Home, Settings, menus and editors. Localize shared AI counts and report Cyrillic coverage independently.
 
 - Add a guided first-session help topic for every interface locale. Its six steps cover the window, switching to Mongolian, creating and saving a document, writing Mongol bichig vertically, exporting a PDF and working with tabs. Both Mongolian editions are drafts awaiting native-speaker review.
