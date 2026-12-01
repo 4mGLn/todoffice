@@ -56,7 +56,7 @@ export const LANG_OPTIONS = [
   { value: 'it', label: 'Italiano' },
   { value: 'ja', label: '日本語' },
   { value: 'ko', label: '한국어' },
-  { value: 'mn-Cyrl', label: 'Монгол (кирилл) · preview' },
+  { value: 'mn-Cyrl', label: 'Монгол (кирилл) · туршилтын хувилбар' },
   { value: 'mn-Mong', label: 'Монгол бичиг · Mongol bichig · preview' },
   { value: 'ms', label: 'Bahasa Melayu' },
   { value: 'nl', label: 'Nederlands' },

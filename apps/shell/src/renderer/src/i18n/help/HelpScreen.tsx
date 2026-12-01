@@ -197,11 +197,13 @@ export function HelpScreen(): React.ReactElement {
           <p
             className="help-language-fallback"
             role="status"
-            lang="en"
+            lang={lang === 'mn-Cyrl' ? 'mn-Cyrl' : 'en'}
             dir="ltr"
             style={{ writingMode: 'horizontal-tb', textOrientation: 'mixed' }}
           >
-            This help topic is not yet available in {lang}. Showing the English manual.
+            {lang === 'mn-Cyrl'
+              ? 'Энэ сэдвийн монгол орчуулга хараахан бэлэн болоогүй. Англи хувилбарыг үзүүлж байна.'
+              : `This help topic is not yet available in ${lang}. Showing the English manual.`}
           </p>
         )}
         {active ? (

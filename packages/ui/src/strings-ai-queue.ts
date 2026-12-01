@@ -1,4 +1,4 @@
-import { withMongolianLocales } from '@genoffice/i18n'
+import { format, mongolianMessage, withMongolianLocales } from '@genoffice/i18n'
 import type { Lang, LegacyLang } from '@genoffice/i18n'
 
 /** Labels for the queued-messages strip above the AI composer (all editors share them). */
@@ -20,9 +20,7 @@ export interface AiQueueStripLabels {
   queuePlaceholder: string
 }
 
-export const AI_QUEUE_LABELS: Record<Lang, AiQueueStripLabels> = withMongolianLocales<
-  Record<LegacyLang, AiQueueStripLabels>
->({
+const labels = withMongolianLocales<Record<LegacyLang, AiQueueStripLabels>>({
   zh: {
     queuedCount: (n) => `${n} 条排队中`,
     clearTitle: '清空排队消息',
@@ -35,7 +33,7 @@ export const AI_QUEUE_LABELS: Record<Lang, AiQueueStripLabels> = withMongolianLo
     queuePlaceholder: 'Enter 排队 · Esc 停止',
   },
   en: {
-    queuedCount: (n) => `${n} queued`,
+    queuedCount: (n) => format('{n} queued', { n }),
     clearTitle: 'Clear queued messages',
     editTitle: 'Edit queued message',
     removeTitle: 'Remove queued message',
@@ -266,3 +264,11 @@ export const AI_QUEUE_LABELS: Record<Lang, AiQueueStripLabels> = withMongolianLo
     queuePlaceholder: 'Sıraya almak için Enter · Durdurmak için Esc',
   },
 })
+
+export const AI_QUEUE_LABELS: Record<Lang, AiQueueStripLabels> = {
+  ...labels,
+  'mn-Cyrl': {
+    ...labels['mn-Cyrl'],
+    queuedCount: (n) => format(mongolianMessage('mn-Cyrl', '{n} queued').text, { n }),
+  },
+}

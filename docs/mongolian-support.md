@@ -1,6 +1,6 @@
 # Mongolian support in TodOffice
 
-Implementation record: 2026-11-25. The Mongolian interfaces are **incomplete translation previews**. Selecting a language does not mean every screen or manual has been translated.
+The Mongolian interfaces are **incomplete translation previews**. The Cyrillic edition includes translations for common actions and more of the app's Home, Settings, menus, dialogs and editor controls.
 
 ## Language and naming
 
@@ -35,12 +35,17 @@ Run the strict inventory from the app root:
 
 ```bash
 npm run check:mongolian-coverage -- --json /tmp/todoffice-mongolian-coverage.json
+npm run check:mongolian-coverage -- --locale mn-Cyrl
 npm run check:help-langs
 ```
 
-`check:help-langs` checks all 27 topics in each script against the English manual. Both Mongolian editions have draft articles. The interface inventory still reports unmapped messages and exits with a failure. It covers literal English dictionary leaves. Referenced constants, dynamic templates and embedded vendor interfaces require additional review.
+`check:help-langs` checks all 28 topics in each script against the English manual. Both Mongolian editions have draft articles. The interface inventory covers English dictionary messages, including local constants and named formatting templates. The Cyrillic check also checks the script, placeholders and keyboard shortcuts. Unmapped messages still make the command fail. Inline interface text needs review in the screen where it appears.
 
-The app continues to fall back to horizontal English if an article is unavailable in the selected language. HWP's embedded editor and draw.io retain their English fallback where no Mongolian language pack exists.
+The `first-steps` topic added on 2026-11-28 guides readers through six tasks with visible checkpoints. It covers the window, the globe menu, creating and saving a document, setting the vertical writing direction in Docs, exporting a PDF and using tabs. The Cyrillic edition names the localized controls and includes the English names in parentheses. Both Mongolian editions still need native-speaker review.
+
+The 2026-11-27 inventory matched 3,785 of 8,010 Cyrillic messages, with 4,225 missing and no invalid placeholders or shortcuts. It matched 226 of 8,026 traditional-script messages. The Cyrillic completeness check is available locally. A passing coverage gate in CI requires the remaining translations.
+
+If an article is unavailable, the app shows the horizontal English article with a notice. The bundled HWP studio, draw.io and Univer UI packs lack a Cyrillic Mongolian edition. Their own menus and dialogs use English when the app starts in Cyrillic Mongolian. Univer also returns to its English pack when switching to Cyrillic from another language. Operating-system dialogs use the system's language.
 
 ## Compact controls (2026-11-25)
 
@@ -56,11 +61,13 @@ Mongol bichig structural containers use physical grids and flex rows, with verti
 
 Draft terms are recorded in `packages/i18n/src/mongolian-ui-drafts.ts` and their review status in `localization-sources/ui-drafts.json`. Selected single-word spellings were checked against Greg Eck's CC0 dictionary through a pinned lookup snapshot; this does not establish the correctness of authored office phrases. The implementation uses explicit translations rather than a generic Cyrillic transliterator. Basic actions keep familiar Mongolian wording. Specialist names such as Style, Font, Format and Markdown use explicit English-sound Mongol bichig display spellings instead of forced literal translations. These loanword spellings are drafts, not a standardized transliteration system. File extensions, executable commands, protocol identifiers, font values, URLs and numbers retain their exact spelling.
 
-The strict source inventory finds 226 of 7,876 literal messages mapped in `mn-Mong`: 8 source-backed and 218 drafts, with 7,650 still missing and two dynamic templates requiring review. Catalog size (237 entries including aliases) is distinct from messages matched in application dictionaries. Cyrillic display strings are unchanged; the shared source denominator now includes the specialist display names, so its inventory is 30 mapped and 7,846 missing. Neither the draft additions nor script-presence tests establish native-speaker approval or complete localization.
+The 2026-11-24 inventory found 226 of 7,876 literal messages mapped in `mn-Mong`: 8 source-backed and 218 drafts. At that point it found 30 Cyrillic matches, and two dynamic templates were listed separately. The checker now includes more English dictionary sources. Catalog size includes aliases, so it differs from the number of matches in the application dictionaries.
 
 Current verification evidence is recorded separately under `.agents/.analysis/ui-refinement/`. On 2026-11-24, four actual Electron tests passed after the final production build: two window widths with equal Home tiles; bounded Settings controls and both light/dark screenshots; script switching without rotating the existing document; regular primary ribbon tabs in Docs, Sheets and Slides; and the existing vertical DOCX input/save round trip. These are representative flows, not an exhaustive check of every menu or translation. Historical verification below refers to its stated date.
 
 ## Verification boundaries
+
+On 2026-11-27, three Electron tests passed against a fresh `npm run build:all` on Linux with Xvfb and temporary profiles. They covered Cyrillic first-run text, language switching through the title bar and Settings, relaunch persistence, and opening all ten editors. The editor checks sampled visible controls and the app wrapper. They did not establish full-screen translation coverage or native runtime behavior on Windows and macOS.
 
 Focused unit tests, type checks, production builds and packaging establish different properties. Chromium checks against production CSS can detect overlap and clipping in representative layouts, but do not prove every live application screen works. Native IME composition, pointer selection across vertical lines, multi-page layout, printing, PDF export and Office interoperability require their own runtime checks. Record exact executed checks in the workspace's `.agents/.analysis/mongolian/` evidence directory before making claims about them.
 

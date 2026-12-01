@@ -921,7 +921,7 @@ function AiModelPane({
               className="set-input"
               type="password"
               value={config.apiKey}
-              placeholder={meta?.keyPlaceholder ?? 'API Key'}
+              placeholder={meta?.keyPlaceholder ?? t('setAiApiKey')}
               spellCheck={false}
               autoComplete="off"
               onChange={(e) => updateConfig({ apiKey: e.target.value.trim() })}
@@ -1551,11 +1551,15 @@ function AiMediaPane({
                 ? t('setAiSearchSerperHint')
                 : t('setAiSearchTavilyHint')}
         </div>
-        {keyRow('set-ai-search-key', searchKey, searchMeta?.keyPlaceholder ?? 'API Key', (v) =>
-          setSearch({
-            ...search,
-            providers: { ...search.providers, [search.provider]: { apiKey: v } },
-          }),
+        {keyRow(
+          'set-ai-search-key',
+          searchKey,
+          searchMeta?.keyPlaceholder ?? t('setAiApiKey'),
+          (v) =>
+            setSearch({
+              ...search,
+              providers: { ...search.providers, [search.provider]: { apiKey: v } },
+            }),
         )}
       </section>
       {fileSearch && (
@@ -1593,7 +1597,7 @@ function AiMediaPane({
               {keyRow(
                 'set-search-jev-key',
                 fileSearch.keys[fileSearch.endpoint],
-                fileSearch.endpoint === 'openrouter' ? 'sk-or-…' : 'API Key',
+                fileSearch.endpoint === 'openrouter' ? 'sk-or-…' : t('setAiApiKey'),
                 (v) =>
                   setFileSearch({
                     ...fileSearch,
@@ -2007,13 +2011,17 @@ export function SettingsModal({
                   <p
                     role="status"
                     data-mongolian-preview=""
-                    lang={lang === 'mn-Mong' ? 'mn-Mong' : 'en'}
+                    lang={lang}
                     className="set-field-hint"
-                    title="Mongolian interface preview. Translations require native review; missing text uses English fallback."
+                    title={
+                      lang === 'mn-Cyrl'
+                        ? 'Монгол орчуулгын туршилтын хувилбар'
+                        : 'Mongolian interface preview. Translations require native review; missing text uses English fallback.'
+                    }
                   >
                     {lang === 'mn-Mong'
                       ? mongolianMessage(lang, 'Mongolian interface preview').text
-                      : 'Mongolian interface preview. Most labels and the embedded HWP/diagram editors currently use English fallback. Translations require native review.'}
+                      : 'Монгол орчуулгыг хянаж байна. Зарим хэсэг англиар харагдаж болно.'}
                   </p>
                 )}
                 <div className="set-field">

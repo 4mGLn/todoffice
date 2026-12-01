@@ -60,6 +60,7 @@ test('the title-bar language menu updates the open editor and survives relaunch'
         ['ar', 'mn-Cyrl'],
         ['mn-Cyrl', 'mn-Mong'],
         ['mn-Mong', 'ko'],
+        ['ko', 'mn-Cyrl'],
       ] as const) {
         const gap = await button.evaluate((element) => {
           const caption = element.nextElementSibling!.getBoundingClientRect()
@@ -101,9 +102,13 @@ test('the title-bar language menu updates the open editor and survives relaunch'
         expect(menuState.checked).toBe(previous === 'ar' ? null : previous)
         await expect(page.locator('html')).toHaveAttribute('lang', htmlLang(next))
         await expect(editor.locator('html')).toHaveAttribute('lang', htmlLang(next))
+        if (next === 'mn-Cyrl') {
+          await expect(button).toHaveAccessibleName('Хэл')
+          await expect(editor.getByRole('button', { name: /^Хадгалах \(/ })).toBeVisible()
+        }
       }
       const settings = JSON.parse(await readFile(join(userDataDir, 'app-settings.json'), 'utf8'))
-      expect(settings.language).toBe('ko')
+      expect(settings.language).toBe('mn-Cyrl')
     } finally {
       await closeAndSaveVideo(launched, run)
     }
@@ -115,8 +120,20 @@ test('the title-bar language menu updates the open editor and survives relaunch'
       recordVideo: false,
     })
     try {
-      await expect(reopened.page.locator('html')).toHaveAttribute('lang', htmlLang('ko'))
-      await expect(reopened.page.locator('.tab-language-btn')).toHaveAccessibleName('언어')
+      await expect(reopened.page.locator('html')).toHaveAttribute('lang', htmlLang('mn-Cyrl'))
+      await expect(reopened.page.locator('.tab-language-btn')).toHaveAccessibleName('Хэл')
+      await reopened.page.getByRole('button', { name: 'Тохиргоо', exact: true }).click()
+      await expect(reopened.page.getByRole('dialog', { name: 'Тохиргоо' })).toBeVisible()
+      await expect(reopened.page.locator('[data-mongolian-preview]')).toHaveText(
+        'Монгол орчуулгыг хянаж байна. Зарим хэсэг англиар харагдаж болно.',
+      )
+      const picker = reopened.page.locator('.set-dd').first().getByRole('button')
+      await picker.click()
+      await reopened.page.locator('[role="option"][data-value="en"]').click()
+      await expect(reopened.page.getByRole('dialog', { name: 'Settings' })).toBeVisible()
+      await picker.click()
+      await reopened.page.locator('[role="option"][data-value="mn-Cyrl"]').click()
+      await expect(reopened.page.getByRole('dialog', { name: 'Тохиргоо' })).toBeVisible()
     } finally {
       await closeAndSaveVideo(reopened, run)
     }
