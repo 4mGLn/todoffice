@@ -156,9 +156,12 @@ describe('the manual renders in the reader’s language', () => {
       const view = await render(lang, BODIES.en!, lang)
       const notice = view.querySelector('.help-language-fallback')
       const article = view.querySelector<HTMLElement>('.help-article')
-      expect(notice?.textContent).toContain(`not yet available in ${lang}`)
-      expect(notice?.textContent).toContain('Showing the English manual')
-      expect(notice?.getAttribute('lang')).toBe('en')
+      expect(notice?.textContent?.trim()).toBe(
+        lang === 'mn-Cyrl'
+          ? 'Энэ сэдвийн монгол орчуулга хараахан бэлэн болоогүй. Англи хувилбарыг үзүүлж байна.'
+          : `This help topic is not yet available in ${lang}. Showing the English manual.`,
+      )
+      expect(notice?.getAttribute('lang')).toBe(lang === 'mn-Cyrl' ? 'mn-Cyrl' : 'en')
       expect(article?.textContent).toContain(BODIES.en!)
       expect(article?.lang).toBe('en')
       expect(article?.dir).toBe('ltr')

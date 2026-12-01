@@ -60,15 +60,15 @@ describe('home-screen locale tables', () => {
   })
 
   /**
-   * The app is still called AI Markdown. A rename of the app's name was started
-   * in this branch and then dropped: the naming is the maintainers' call, not
-   * this PR's, and README and the docs still say Markdown. Pinned so a stray
-   * locale cannot quietly reintroduce a second name — the quick-create card,
-   * the File > New menu and a new tab's title all have to agree. Mongol bichig
-   * deliberately uses an English-sound display spelling at the user's request.
+   * Preserve the editor's display name. The two Mongolian locales use
+   * English-sound spellings of Markdown in their respective scripts.
    */
+  const localizedMarkdownNames: Partial<Record<keyof typeof strings, string>> = {
+    'mn-Cyrl': 'AI Маркдаун',
+    'mn-Mong': 'ᠮᠠᠷᠺᠳᠠᠤᠨ',
+  }
   it.each(locales)('locale %s calls the app AI Markdown on the quick-create card', (locale) => {
-    expect(strings[locale].newMarkdown).toBe(locale === 'mn-Mong' ? 'ᠮᠠᠷᠺᠳᠠᠤᠨ' : 'AI Markdown')
+    expect(strings[locale].newMarkdown).toBe(localizedMarkdownNames[locale] ?? 'AI Markdown')
   })
 })
 
@@ -104,7 +104,7 @@ describe('image generation through the ChatGPT plan', () => {
 
   /** the words each language uses for image generation in the automatic-requests warning */
   const imageGenerationIn: Record<(typeof locales)[number], string> = {
-    'mn-Cyrl': 'image generation',
+    'mn-Cyrl': 'зураг үүсгэх',
     'mn-Mong': 'image generation',
     zh: '生图',
     en: 'image generation',

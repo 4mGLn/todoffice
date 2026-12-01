@@ -68,6 +68,13 @@ describe('appMenuLabels', () => {
     expect(zh.copy).toBe('复制')
     expect(zh.selectAll).toBe('全选')
   })
+
+  it('uses Mongolian Cyrillic labels in the native menu', () => {
+    const labels = appMenuLabels('mn-Cyrl')
+    expect(labels.closeWindow).toBe('Цонх хаах')
+    expect(labels.copy).toBe('Хуулах')
+    expect(labels.settings).toBe('Тохиргоо…')
+  })
 })
 
 describe('windowMenuTemplate', () => {

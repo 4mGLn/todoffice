@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Expand the Mongolian Cyrillic interface preview across Home, Settings, menus and editors. Localize shared AI counts and report Cyrillic coverage independently.
+
+- Add a guided first-session help topic for every interface locale. Its six steps cover the window, switching to Mongolian, creating and saving a document, writing Mongol bichig vertically, exporting a PDF and working with tabs. Both Mongolian editions are drafts awaiting native-speaker review.
+
 - Add a globe button beside the window controls with a compact four-language tooltip, quick access to both Mongolian editions, English and Korean, and a submenu listing every language. The choice is saved for the current user.
 
 - Add a focused Playwright CLI check for Home settings and Mongolian DOCX editing in the built desktop app.

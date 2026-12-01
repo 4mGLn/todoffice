@@ -21,6 +21,8 @@ import { mcpServersUiStrings } from '../src/renderer/src/i18n/strings-mcp-server
 import { skillsUiStrings } from '../src/renderer/src/i18n/strings-skills'
 import { agentWebStrings } from '../src/renderer/src/i18n/strings-agent-web'
 import { mainMenuStrings } from './helpers/main-menu-strings'
+import { AI_CHANGES_LABELS } from '../../../packages/ui/src/strings-ai-changes'
+import { AI_QUEUE_LABELS } from '../../../packages/ui/src/strings-ai-queue'
 
 const tables = {
   docs,
@@ -50,6 +52,10 @@ describe('Mongolian preview dictionaries across the shell and all ten editors', 
     expect(LANGS.filter((lang) => !isPreviewUiLanguage(lang))).toHaveLength(22)
     expect(LANGS.filter(isPreviewUiLanguage)).toEqual(['mn-Cyrl', 'mn-Mong'])
     expect(MONGOLIAN_LOCALIZATION_STATUS).toBe('preview-incomplete')
+  })
+  it('uses Cyrillic templates for shared AI counts', () => {
+    expect(AI_CHANGES_LABELS['mn-Cyrl'].changedCount(3)).toBe('Баримт бичигт 3 өөрчлөлт хийсэн')
+    expect(AI_QUEUE_LABELS['mn-Cyrl'].queuedCount(2)).toBe('2 зурвас хүлээгдэж байна')
   })
   for (const [name, table] of Object.entries(tables)) {
     it.each(['mn-Cyrl', 'mn-Mong'] as const)(

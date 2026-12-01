@@ -584,7 +584,8 @@ describe('welcome copy', () => {
 
   it.each(LANGS)('names every document kind and both subscriptions in %s', (lang) => {
     const body = strings[lang].onbWelcomeBody
-    for (const name of ['Word', 'Excel', 'PowerPoint', 'PDF', 'Markdown', 'HTML']) {
+    const markdown = lang === 'mn-Cyrl' ? 'Маркдаун' : 'Markdown'
+    for (const name of ['Word', 'Excel', 'PowerPoint', 'PDF', markdown, 'HTML']) {
       expect(body, name).toContain(name)
     }
     expect(body).toContain('Claude')

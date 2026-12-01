@@ -66,9 +66,32 @@ export const HELP_TOPICS: HelpTopicMeta[] = [
     keywords: ['界面', 'overview', '标签页', 'tab', '窗口', '保存', 'save', '快捷键', 'shortcuts'],
   },
   {
-    id: 'home-screen',
+    id: 'first-steps',
     group: 'start',
     order: 3,
+    keywords: [
+      '教程',
+      'tutorial',
+      '入门练习',
+      'walkthrough',
+      '动手',
+      'hands-on',
+      '第一次',
+      'first session',
+      '蒙古语',
+      'mongolian',
+      'монгол',
+      'mongol bichig',
+      '竖排',
+      'vertical',
+      '练习',
+      'practice',
+    ],
+  },
+  {
+    id: 'home-screen',
+    group: 'start',
+    order: 4,
     keywords: [
       '最近',
       'recents',
@@ -85,7 +108,7 @@ export const HELP_TOPICS: HelpTopicMeta[] = [
   {
     id: 'tabs-and-windows',
     group: 'start',
-    order: 4,
+    order: 5,
     keywords: [
       '重命名',
       'rename',
@@ -102,7 +125,7 @@ export const HELP_TOPICS: HelpTopicMeta[] = [
   {
     id: 'shortcuts',
     group: 'start',
-    order: 5,
+    order: 6,
     keywords: [
       '快捷键',
       'shortcuts',

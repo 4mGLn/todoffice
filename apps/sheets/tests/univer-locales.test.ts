@@ -146,4 +146,15 @@ describe('numfmt locale', () => {
     )
     expect(seen).toEqual(['nl-NL'])
   })
+
+  it('selects the built-in English UI when switching to Mongolian Cyrillic', async () => {
+    const setLocale = vi.fn()
+    const setNumfmtLocal = vi.fn()
+    const runtime = {
+      univer: { __getInjector: () => ({ get: () => ({ setLocale, setNumfmtLocal }) }) },
+    }
+    await applyUniverLocale(runtime as never, 'mn-Cyrl')
+    expect(setLocale).toHaveBeenCalledWith(LocaleType.EN_US)
+    expect(setNumfmtLocal).toHaveBeenCalledWith('en')
+  })
 })

@@ -303,9 +303,14 @@ export async function applyUniverLocale(runtime: UniverRuntime, lang: string): P
     console.warn('[sheets] number-format locale', error)
   }
   const entry = UNIVER_LOCALES[lang]
-  if (!entry) return
+  if (!entry && lang !== 'mn-Cyrl') return
   const generation = (localeLoadGeneration.get(runtime) ?? 0) + 1
   localeLoadGeneration.set(runtime, generation)
+  if (!entry) {
+    // Switching from a loaded pack must restore the built-in English UI.
+    runtime.univer.__getInjector().get(LocaleService).setLocale(LocaleType.EN_US)
+    return
+  }
   const packs = (await entry.load()).map((mod) => mod.default)
   if (localeLoadGeneration.get(runtime) !== generation) return
   const merged = mergeLocales(...packs) as LocalePack

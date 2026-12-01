@@ -128,4 +128,16 @@ describe('Mongolian preview dictionaries', () => {
     expect(extended['mn-Cyrl'].copy).toBe('Хуулах')
     expect(LANGS.filter((lang) => !lang.startsWith('mn-'))).toHaveLength(22)
   })
+
+  it('reports Cyrillic drafts, opaque tokens and invalid dictionary lookups separately', () => {
+    expect(mongolianMessageReview('mn-Cyrl', 'Insert')).toBe('draft')
+    expect(mongolianMessage('mn-Cyrl', 'Insert').text).toBe('Оруулах')
+    expect(mongolianMessage('mn-Cyrl', 'PDF').unchangedToken).toBe(true)
+    expect(mongolianMessage('mn-Mong', 'PDF').unchangedToken).toBe(false)
+    expect(mongolianMessage('mn-Cyrl', 'constructor')).toEqual({
+      text: 'constructor',
+      translated: false,
+      unchangedToken: false,
+    })
+  })
 })

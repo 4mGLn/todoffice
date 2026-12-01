@@ -5,9 +5,10 @@ import {
 } from './mongolian-sourced-catalogs'
 import { isMongolianLang, type MongolianLang } from './mongolian-locales'
 import { DRAFT_TRADITIONAL_MESSAGES } from './mongolian-ui-drafts'
+import { DRAFT_CYRILLIC_MESSAGES } from './mongolian-cyrillic'
 
 const catalogs: Record<MongolianLang, Readonly<Record<string, string>>> = {
-  'mn-Cyrl': CYRILLIC_MESSAGES,
+  'mn-Cyrl': { ...CYRILLIC_MESSAGES, ...DRAFT_CYRILLIC_MESSAGES },
   'mn-Mong': { ...DRAFT_TRADITIONAL_MESSAGES, ...TRADITIONAL_MESSAGES },
 }
 
@@ -38,6 +39,25 @@ const UNCHANGED_TOKENS = new Set([
   'Codex',
   'ChatGPT',
 ])
+// Additional invariant labels and formatting templates in the Cyrillic edition.
+const CYRILLIC_UNCHANGED_TOKENS = new Set([
+  'AI',
+  'Google Drive',
+  'HTML',
+  'HWP',
+  'MCP',
+  'PDF',
+  'PNG, JPEG, GIF',
+  'https://github.com/owner/repo',
+  '100%',
+  '"',
+  ' ({n})',
+  '{chapter}: {reason}',
+  '{current} / {total}',
+  '{label} ({key})',
+  '{name} ({count})',
+  '{runtime} {version}: {size}',
+])
 const encountered = new Set<string>()
 
 export interface MongolianMessageResult {
@@ -49,8 +69,9 @@ export interface MongolianMessageResult {
 export function mongolianMessage(lang: MongolianLang, english: string): MongolianMessageResult {
   encountered.add(english)
   const translated = catalogs[lang][english]
-  if (translated !== undefined) return { text: translated, translated: true, unchangedToken: false }
-  if (UNCHANGED_TOKENS.has(english))
+  if (typeof translated === 'string' && Object.hasOwn(catalogs[lang], english))
+    return { text: translated, translated: true, unchangedToken: false }
+  if (isUnchangedMongolianToken(english, lang))
     return { text: english, translated: false, unchangedToken: true }
   return { text: english, translated: false, unchangedToken: false }
 }
@@ -61,15 +82,16 @@ export function mongolianCatalog(lang: MongolianLang): Readonly<Record<string, s
 
 /** Authored drafts remain distinguishable from imported, source-backed terms. */
 export function mongolianMessageReview(lang: MongolianLang, english: string) {
-  if ((lang === 'mn-Mong' ? TRADITIONAL_MESSAGES : CYRILLIC_MESSAGES)[english] !== undefined)
+  if (lang === 'mn-Cyrl' && Object.hasOwn(DRAFT_CYRILLIC_MESSAGES, english)) return 'draft' as const
+  if (Object.hasOwn(lang === 'mn-Mong' ? TRADITIONAL_MESSAGES : CYRILLIC_MESSAGES, english))
     return 'source-backed' as const
-  if (lang === 'mn-Mong' && DRAFT_TRADITIONAL_MESSAGES[english] !== undefined)
+  if (lang === 'mn-Mong' && Object.hasOwn(DRAFT_TRADITIONAL_MESSAGES, english))
     return 'draft' as const
-  return UNCHANGED_TOKENS.has(english) ? ('unchanged' as const) : ('missing' as const)
+  return isUnchangedMongolianToken(english, lang) ? ('unchanged' as const) : ('missing' as const)
 }
 
-export function isUnchangedMongolianToken(text: string): boolean {
-  return UNCHANGED_TOKENS.has(text)
+export function isUnchangedMongolianToken(text: string, lang?: MongolianLang): boolean {
+  return UNCHANGED_TOKENS.has(text) || (lang === 'mn-Cyrl' && CYRILLIC_UNCHANGED_TOKENS.has(text))
 }
 
 /** Recursively translate dictionary values; object keys and parameters survive. */
@@ -111,13 +133,14 @@ export function getMongolianTranslationCoverage() {
     sourceMessages: source.length,
     locales: Object.fromEntries(
       (['mn-Cyrl', 'mn-Mong'] as const).map((lang) => {
-        const missing = source.filter((message) => catalogs[lang][message] === undefined)
+        const localSource = source.filter((message) => !isUnchangedMongolianToken(message, lang))
+        const missing = localSource.filter((message) => !Object.hasOwn(catalogs[lang], message))
         return [
           lang,
           {
-            translatedMessages: source.length - missing.length,
+            translatedMessages: localSource.length - missing.length,
             missingMessages: missing,
-            draftMessages: source.filter(
+            draftMessages: localSource.filter(
               (message) => mongolianMessageReview(lang, message) === 'draft',
             ).length,
           },

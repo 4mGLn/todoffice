@@ -21,7 +21,11 @@ describe('explicitly incomplete Mongolian interface previews', () => {
       expect(AI_RUN_STOP_LABELS[lang].keptChanges).toContain(
         AI_RUN_STOP_LABELS[lang].continueAction,
       )
-      expect(mongolianMessage(lang, PRINT_LAYOUT_STRINGS.en.panelTitle).translated).toBe(false)
+      expect(mongolianMessage(lang, 'An intentionally unmapped UI message').translated).toBe(false)
     },
   )
+
+  it('localizes the print layout panel title in Mongolian Cyrillic', () => {
+    expect(PRINT_LAYOUT_STRINGS['mn-Cyrl'].panelTitle).toBe('Хуудасны байршил')
+  })
 })
