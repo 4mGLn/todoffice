@@ -41,21 +41,63 @@ test('Mongol bichig first launch and editor choices are visible', async () => {
   })
   const { page } = launched
   try {
-    await expect(page.locator('.onb-slide.active .onb-subtitle')).toBeVisible()
+    const currentSlide = page.locator('.onb-slide.active')
+    await expect(currentSlide.locator('.onb-title')).toHaveText(/TodOffice \p{Script=Mongolian}/u)
+    await expect(currentSlide.locator('.onb-subtitle')).toHaveText(/\p{Script=Mongolian}/u)
+    await expect(currentSlide.locator('.onb-body')).toHaveCSS('writing-mode', 'vertical-lr')
+    await expect(page.locator('.onb-next')).toHaveText(/\p{Script=Mongolian}/u)
     await capture(page, 'first-launch')
+    // Jump from welcome without applying the editor choices or enabling AI.
+    await page.locator('.onb-dot').nth(2).click()
+    await expect(currentSlide).toHaveAttribute('data-step', 'connect')
+    const paths = currentSlide.locator('.ai-sub-guide-path')
+    await expect(paths).toHaveCount(3)
+    for (const path of await paths.all()) {
+      await expect(path.locator('.ai-sub-guide-path-title')).toHaveText(/\p{Script=Mongolian}/u)
+      await expect(path.locator('.ai-sub-guide-path-body')).toHaveText(/\p{Script=Mongolian}/u)
+    }
+    await capture(page, 'onboarding-connect')
+    await currentSlide.locator('.ai-sub-guide-path[data-path="free"]').click()
+    await expect(currentSlide.locator('.free-ai-privacy')).toHaveText(/\p{Script=Mongolian}/u)
+    await capture(page, 'onboarding-free')
+    await page.locator('.onb-dot').first().click()
     await page.locator('.onb-next').click()
-    await expect(page.locator('.onb-slide.active .onb-pick')).toBeVisible()
+    await expect(currentSlide.locator('.onb-pick')).toBeVisible()
+    await expect(currentSlide.locator('.onb-body')).toHaveText(/\p{Script=Mongolian}/u)
     const stage = page.locator('.onb-stage')
     await expect
       .poll(() => stage.evaluate((element) => element.scrollWidth - element.clientWidth))
       .toBeLessThanOrEqual(1)
     const sheetToggle = page.locator('[data-item="sheets"]').getByRole('switch')
     await expect(sheetToggle).toBeInViewport()
+    const geometry = await currentSlide.locator('.ec-list .ec-row').evaluateAll((cards) =>
+      cards.map((card) => {
+        const label = card.querySelector('.ec-row-text')!.getBoundingClientRect()
+        const control = card.querySelector('.ec-switch')!.getBoundingClientRect()
+        return { box: card.getBoundingClientRect().height, gap: control.top - label.bottom }
+      }),
+    )
+    for (const { box, gap } of geometry) {
+      expect(box).toBe(geometry[0].box)
+      expect(gap).toBeGreaterThanOrEqual(0)
+    }
     await expect(sheetToggle).toHaveAttribute('aria-checked', 'true')
     await sheetToggle.click()
     await expect(sheetToggle).toHaveAttribute('aria-checked', 'false')
     await sheetToggle.click()
     await capture(page, 'editor-choices')
+    await launched.app.evaluate(({ BrowserWindow }) =>
+      BrowserWindow.getAllWindows()[0].setSize(760, 800),
+    )
+    await expect
+      .poll(() => stage.evaluate((element) => element.scrollWidth - element.clientWidth))
+      .toBeLessThanOrEqual(1)
+    await capture(page, 'editor-choices-760')
+    await page.locator('.ec-row-ai').getByRole('switch').click()
+    await page.locator('.onb-next').click()
+    await expect(currentSlide).toHaveAttribute('data-step', 'done')
+    await expect(currentSlide.locator('.onb-subtitle')).toHaveText(/\p{Script=Mongolian}/u)
+    await capture(page, 'onboarding-done')
   } finally {
     await closeAndSaveVideo(launched, run)
     await rm(launched.userDataDir, { recursive: true, force: true })

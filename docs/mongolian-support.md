@@ -49,6 +49,8 @@ If an article is unavailable, the app shows the horizontal English article with 
 
 ## Workspace refinement (2026-12-02)
 
+The welcome, editor selection, connection chooser and completion steps have Mongol bichig drafts. The editor-choice switches sit below the names and formats. Home shortcuts use a consistent compact height, and pointer hover or keyboard focus reveals the full label and format.
+
 The first-run editor picker keeps its switches inside the dialog at narrower widths. Home puts file actions and recent documents closer together. Settings puts related controls beside their labels and keeps the editors, integration and About panels in bounded layouts. Account and AI model panels keep provider names and fallback explanations in horizontal rows beneath the vertical heading. Mongol bichig Help uses the bundled font in vertical columns ordered left to right. The mouse wheel advances columns. The search field, code blocks and English fallback articles use horizontal layout.
 
 The shared editor rails highlight the active tab, size dropdowns and quick actions within the rail, and keep zoom controls and status information across the bottom of the workspace. Docs places the writing-direction options and upright paragraph measurements within the Layout tab. HTML keeps its preview and source actions inside the left rail. PDF Tools displays its translated heading and Close action vertically beside its action cards.

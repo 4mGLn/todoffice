@@ -106,3 +106,23 @@ Common controls, setup instructions and selected permission and billing notices 
 Drafting used the [base MADLAD-400 translation model, CTranslate2 conversion](https://huggingface.co/cstr/madlad400-3b-ct2-int8/tree/fd0b55729c074372eb84b52b9309a00dc65c40c4) and [Argos Mongolian translation models](https://huggingface.co/Tsengel-mn/argos-mongolian/tree/90d974c05bfe39a55ff54890f09a098f0fa22362). Evaluation used [NLLB-200 for local back-translation](https://huggingface.co/osa911/nllb-200-distilled-600M-ct2-int8/tree/46858753dbaf8eb5e21bb6f0037c3b90851e090a). TodOffice ships static strings and runs no translation models to display its interface.
 
 The inventory follows local English constants and the PDF protection and certificate-signing dictionaries. It now includes the two shared AI count templates as format strings. Run `npm run check:mongolian-coverage -- --locale mn-Cyrl` to measure the remaining Cyrillic dictionary gaps independently of the traditional-script preview.
+
+## Action labels
+
+Use a label that names the action when the result is known. A save prompt uses **Хадгалах** and **Болих**. An informational notice can use **Ойлголоо**. Reserve **Тийм** and **Үгүй** for questions that genuinely present a binary choice. Use these Cyrillic labels as the semantic reference when drafting Mongol bichig labels.
+
+| English            | Mongolian Cyrillic | Use                              |
+| ------------------ | ------------------ | -------------------------------- |
+| OK                 | За                 | General acknowledgment           |
+| Yes / No           | Тийм / Үгүй        | Binary response                  |
+| Cancel             | Цуцлах             | Cancel an action                 |
+| Confirm            | Баталгаажуулах     | Explicit confirmation            |
+| Accept             | Зөвшөөрөх          | Accept terms or grant permission |
+| Agree              | Санал нийлэх       | Express agreement                |
+| Continue / Proceed | Үргэлжлүүлэх       | Advance a workflow               |
+| Got it             | Ойлголоо           | Acknowledge information          |
+| Done               | Дууссан            | Completion                       |
+| Apply              | Хэрэгжүүлэх        | Apply changes                    |
+| Save               | Хадгалах           | Save changes                     |
+| Submit             | Илгээх             | Submit an item                   |
+| Dismiss            | Хаах               | Close a notice                   |

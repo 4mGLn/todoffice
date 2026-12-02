@@ -132,12 +132,20 @@ export const DRAFT_TRADITIONAL_MESSAGES: Readonly<Record<string, string>> = {
   After: 'ᠳᠠᠷᠠᠭ᠎ᠠ',
   None: 'ᠦᠭᠡᠢ',
   Auto: 'ᠠᠦ᠋ᠲ᠋ᠣ',
-  Apply: 'ᠬᠡᠷᠡᠭ᠍ᠯᠡᠬᠦ',
+  Apply: 'ᠬᠡᠷᠡᠭᠵᠢᠭᠦᠯᠬᠦ',
   Add: 'ᠨᠡᠮᠡᠬᠦ',
   More: 'ᠨᠡᠮᠡᠯᠲᠡ',
   Yes: 'ᠲᠡᠶᠢᠮᠦ',
   No: 'ᠦᠭᠡᠢ',
-  OK: 'ᠵᠥᠪ',
+  OK: 'ᠵᠠ',
+  Confirm: 'ᠪᠠᠲᠤᠯᠠᠭᠤᠯᠬᠤ',
+  Accept: 'ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ',
+  Agree: 'ᠰᠠᠨᠠᠯ ᠨᠡᠶᠢᠯᠡᠬᠦ',
+  Continue: 'ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ',
+  Proceed: 'ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ',
+  'Got it': 'ᠣᠶᠢᠯᠭᠠᠪᠠ',
+  Submit: 'ᠢᠯᠡᠭᠡᠬᠦ',
+  Dismiss: 'ᠬᠠᠭᠠᠬᠤ',
   Done: 'ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ',
   'New folder': 'ᠰᠢᠨ᠎ᠡ ᠬᠠᠪᠲᠠᠰᠤ',
   Rename: 'ᠨᠡᠷ᠎ᠡ ᠰᠣᠯᠢᠬᠤ',
@@ -240,4 +248,105 @@ export const DRAFT_TRADITIONAL_MESSAGES: Readonly<Record<string, string>> = {
   'AI HTML': 'ᠡᠢᠴ ᠲᠢ ᠡᠮ ᠡᠯ',
   'AI HWP': 'ᠡᠢᠴ ᠳᠠᠪᠯᠢᠦ ᠫᠢ',
   'AI PDF': 'ᠫᠢ ᠳᠢ ᠡᠹ',
+  // First-run guide and its editor and connection choices.
+  'Welcome to GenOffice': 'GenOffice ᠳᠤ ᠲᠠᠪᠲᠠᠢ ᠮᠣᠷᠢᠯᠠᠨ ᠠᠵᠢᠶᠠᠮᠤ',
+  'An open-source office suite': 'ᠨᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠡᠬᠡ ᠺᠣᠳ ᠲᠠᠢ ᠣᠹᠹᠢᠰ ᠤᠨ ᠪᠠᠭᠴᠠ',
+  'Open and edit Word, Excel, PowerPoint, PDF, Markdown and HTML documents. AI works through the Claude or ChatGPT subscription you already have, or through a free AI connection.':
+    'Word᠂ Excel᠂ PowerPoint᠂ PDF᠂ Markdown᠂ HTML ᠪᠠᠷᠢᠮᠲᠠ ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠵᠠᠰᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠢ ᠠᠢ ᠶᠢ ᠥᠪᠡᠷ ᠦᠨ Claude ᠪᠤᠶᠤ ChatGPT ᠵᠠᠬᠢᠶᠠᠯᠠᠭ᠎ᠠ ᠪᠠᠷ᠂ ᠡᠰᠡᠪᠡᠯ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠬᠣᠯᠪᠣᠯᠲᠠ ᠪᠠᠷ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃',
+  Skip: 'ᠠᠯᠭᠠᠰᠤᠬᠤ',
+  Next: 'ᠳᠠᠷᠠᠭᠠᠬᠢ',
+  'Get started': 'ᠡᠬᠢᠯᠡᠬᠦ',
+  'Page {n} of {total}': '{total} ᠠᠯᠬᠤᠮ ᠤᠨ {n} ᠳᠤᠭᠠᠷ',
+  'There are no license fees, ads or watermarks.':
+    'ᠯᠢᠴᠧᠨᠽ ᠦᠨ ᠲᠥᠯᠦᠪᠦᠷᠢ᠂ ᠵᠠᠷ ᠰᠤᠷᠲᠠᠯᠴᠢᠯᠠᠭ᠎ᠠ᠂ ᠤᠰᠤᠨ ᠲᠡᠮᠳᠡᠭ ᠦᠭᠡᠢ᠃',
+  Back: 'ᠪᠤᠴᠠᠬᠤ',
+  'Connect an AI': 'ᠡᠢ ᠠᠢ ᠬᠣᠯᠪᠣᠬᠤ',
+  'You can skip this step and connect later in Settings → AI.':
+    'ᠡᠨᠡ ᠠᠯᠬᠤᠮ ᠢ ᠠᠯᠭᠠᠰᠤᠭᠠᠳ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ → ᠡᠢ ᠠᠢ ᠬᠡᠰᠡᠭ ᠲᠦ ᠬᠣᠯᠪᠣᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃',
+  'You’re all set': 'ᠪᠡᠯᠡᠨ ᠪᠣᠯᠯᠠ',
+  'AI is connected: {provider}.': 'ᠡᠢ ᠠᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠯ᠎ᠠ᠄ {provider}᠃',
+  'AI is not connected yet. You can connect a subscription or a free AI anytime in Settings → AI.':
+    'ᠡᠢ ᠠᠢ ᠬᠠᠷᠠᠬᠠᠨ ᠬᠣᠯᠪᠣᠭᠳᠠᠭᠠᠳᠤᠢ᠃ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ → ᠡᠢ ᠠᠢ ᠬᠡᠰᠡᠭ ᠲᠦ ᠵᠠᠬᠢᠶᠠᠯᠠᠭ᠎ᠠ ᠪᠤᠶᠤ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠡᠢ ᠠᠢ ᠶᠢ ᠬᠣᠯᠪᠣᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃',
+  'Choose your editors': 'ᠨᠠᠶᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ ᠢᠶᠠᠨ ᠰᠣᠩᠭᠣᠬᠤ',
+  'Choose your editors and AI': 'ᠨᠠᠶᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ ᠪᠠ ᠡᠢ ᠠᠢ ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ',
+  'Turn off the editors and AI you do not use, and they leave the screen. You can change this anytime in Settings → Editors and AI.':
+    'ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ ᠦᠭᠡᠢ ᠨᠠᠶᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ ᠪᠠ ᠡᠢ ᠠᠢ ᠶᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠪᠠᠯ ᠳᠡᠯᠭᠡᠴᠡ ᠡᠴᠡ ᠠᠯᠭᠠ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ → ᠡᠳᠢᠲ᠋ᠧᠷ ᠪᠠ ᠡᠢ ᠠᠢ ᠬᠡᠰᠡᠭ ᠲᠦ ᠰᠣᠯᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃',
+  'You can now turn off the editors and AI you do not use. What you turn off leaves the screen; documents that are open stay open. You can change this later in Settings → Editors and AI.':
+    'ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ ᠦᠭᠡᠢ ᠨᠠᠶᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ ᠪᠠ ᠡᠢ ᠠᠢ ᠶᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠲᠡᠳᠡ ᠳᠡᠯᠭᠡᠴᠡ ᠡᠴᠡ ᠠᠯᠭᠠ ᠪᠣᠯᠣᠪᠠᠴᠤ ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠢ ᠪᠠᠷᠢᠮᠲᠠ ᠬᠠᠭᠠᠭᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ → ᠡᠳᠢᠲ᠋ᠧᠷ ᠪᠠ ᠡᠢ ᠠᠢ ᠬᠡᠰᠡᠭ ᠲᠦ ᠰᠣᠯᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃',
+  Editors: 'ᠨᠠᠶᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ',
+  'AI features': 'ᠡᠢ ᠠᠢ ᠶᠢᠨ ᠦᠢᠯᠡᠳᠦᠯ',
+  'AI panels, AI buttons and AI connection prompts': 'ᠡᠢ ᠠᠢ ᠶᠢᠨ ᠰᠠᠮᠪᠠᠷ᠎ᠠ᠂ ᠲᠣᠪᠴᠢ᠂ ᠬᠣᠯᠪᠣᠬᠤ ᠰᠠᠨᠠᠯ',
+  'At least one editor has to stay on.': 'ᠶᠠᠳᠠᠬᠤ ᠳᠤ ᠨᠢᠭᠡ ᠨᠠᠶᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ ᠠᠰᠠᠭᠠᠯᠲᠠᠢ ᠪᠠᠶᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃',
+  'Documents open': 'ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠢ ᠪᠠᠷᠢᠮᠲᠠᠲᠠᠢ',
+  'AI is turned off. You can turn it back on anytime in Settings → Editors and AI.':
+    'ᠡᠢ ᠠᠢ ᠤᠨᠲᠠᠷᠠᠭᠰᠠᠨ᠃ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ → ᠡᠳᠢᠲ᠋ᠧᠷ ᠪᠠ ᠡᠢ ᠠᠢ ᠬᠡᠰᠡᠭ ᠲᠦ ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃',
+  'PDF tasks such as merging, splitting and compressing': 'ᠨᠡᠶᠢᠯᠡᠭᠦᠯᠬᠦ᠂ ᠬᠤᠪᠢᠶᠠᠬᠤ᠂ ᠱᠠᠬᠠᠬᠤ',
+  'Markdown and text': 'ᠮᠠᠷᠺᠳᠠᠤᠨ ᠪᠠ ᠪᠢᠴᠢᠪᠦᠷᠢ',
+  'HWP (Hangul)': 'ᠬᠠᠩᠭᠦᠯ',
+  'E-book (EPUB)': 'ᠴᠠᠬᠢᠮ ᠨᠣᠮ',
+  'AI runs on the Claude or ChatGPT subscription you already have. No API key is needed.':
+    'ᠥᠪᠡᠷ ᠦᠨ Claude ᠪᠤᠶᠤ ChatGPT ᠵᠠᠬᠢᠶᠠᠯᠠᠭ᠎ᠠ ᠪᠠᠷ ᠡᠢ ᠠᠢ ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃ API ᠲᠦᠯᠬᠢᠭᠦᠷ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠢᠰᠢ᠃',
+  'Which AI do you already use?': 'ᠶᠠᠮᠠᠷ ᠡᠢ ᠠᠢ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ ᠪᠤᠢ?',
+  'I pay for Claude': 'Claude ᠶᠢᠨ ᠵᠠᠬᠢᠶᠠᠯᠠᠭ᠎ᠠ ᠲᠠᠢ',
+  'Needs a Pro or Max plan. A free Claude account cannot connect.':
+    'Pro ᠪᠤᠶᠤ Max ᠵᠠᠬᠢᠶᠠᠯᠠᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ Claude ᠳᠠᠩᠰᠠ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃',
+  'I use ChatGPT': 'ChatGPT ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ',
+  'Sign in with your ChatGPT account and use your plan. Nothing to install. The free plan allows only a little use.':
+    'ChatGPT ᠳᠠᠩᠰᠠ ᠪᠠᠷ ᠢᠶᠠᠨ ᠨᠡᠪᠲᠡᠷᠡᠵᠦ ᠵᠠᠬᠢᠶᠠᠯᠠᠭ᠎ᠠ ᠪᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃ ᠶᠠᠭᠤ ᠴᠤ ᠰᠠᠭᠤᠯᠭᠠᠬᠤ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ᠃ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠢᠵᠠᠭᠠᠷᠲᠠᠢ᠃',
+  'Neither yet': 'ᠬᠠᠷᠠᠬᠠᠨ ᠠᠯᠢ ᠴᠤ ᠦᠭᠡᠢ',
+  "Connect a free AI in about a minute. While you use it for free, what you send may be used to improve that company's AI.":
+    'ᠣᠶᠢᠷᠠᠯᠠᠭ᠎ᠠ ᠨᠢᠭᠡ ᠮᠢᠨᠦᠲ ᠳᠤ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠡᠢ ᠠᠢ ᠬᠣᠯᠪᠣᠨ᠎ᠠ᠃ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠶ᠎ᠡ ᠳᠦ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠠᠭᠤᠯᠭ᠎ᠠ ᠶᠢ ᠲᠡᠷᠡ ᠺᠣᠮᠫᠠᠨᠢ ᠡᠢ ᠠᠢ ᠪᠠᠨ ᠰᠠᠶᠢᠵᠢᠷᠠᠭᠤᠯᠬᠤ ᠳᠤ ᠠᠰᠢᠭᠯᠠᠵᠤ ᠮᠡᠳᠡᠨ᠎ᠡ᠃',
+  'Choose another way': 'ᠥᠭᠡᠷ᠎ᠡ ᠠᠷᠭ᠎ᠠ ᠰᠣᠩᠭᠣᠬᠤ',
+  Connected: 'ᠬᠣᠯᠪᠣᠭᠳᠠᠭᠰᠠᠨ',
+  Installed: 'ᠰᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ',
+  'Needs attention': 'ᠰᠢᠯᠭᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ',
+  'Connection steps': 'ᠬᠣᠯᠪᠣᠬᠤ ᠠᠯᠬᠤᠮ',
+  'Install the program': 'ᠫᠷᠣᠭᠷᠠᠮ ᠢ ᠰᠠᠭᠤᠯᠭᠠᠬᠤ',
+  Install: 'ᠰᠠᠭᠤᠯᠭᠠᠬᠤ',
+  'Sign in': 'ᠨᠡᠪᠲᠡᠷᠡᠬᠦ',
+  'Continue with ChatGPT': 'ChatGPT ᠪᠠᠷ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠬᠦ',
+  'Not installed': 'ᠰᠠᠭᠤᠯᠭᠠᠭᠠᠳᠤᠢ',
+  'Not signed in': 'ᠨᠡᠪᠲᠡᠷᠡᠭᠡᠳᠦᠢ',
+  'Not connected': 'ᠬᠣᠯᠪᠣᠭᠳᠠᠭᠠᠳᠤᠢ',
+  'Checking…': 'ᠰᠢᠯᠭᠠᠵᠤ ᠪᠠᠶᠢᠨ᠎ᠠ…',
+  'Check again': 'ᠳᠠᠬᠢᠨ ᠰᠢᠯᠭᠠᠬᠤ',
+  'Official install guide': 'ᠠᠯᠪᠠᠨ ᠶᠣᠰᠤᠨ ᠤ ᠰᠠᠭᠤᠯᠭᠠᠬᠤ ᠵᠠᠭᠠᠪᠤᠷᠢ',
+  'See each step on screen (page in Korean)': 'ᠠᠯᠬᠤᠮ ᠪᠦᠷᠢ ᠶᠢ ᠦᠵᠡᠬᠦ (ᠰᠣᠯᠣᠩᠭᠣᠰ ᠬᠡᠯᠡ ᠪᠡᠷ)',
+  'Still stuck? Copy the connection details and send them to whoever is helping you. They contain no account and no file paths.':
+    'ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠣᠯ ᠬᠣᠯᠪᠣᠯᠲᠠ ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ ᠶᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠬᠦᠮᠦᠨ ᠳᠦ ᠢᠯᠡᠭᠡᠭᠡᠷᠡᠢ᠃ ᠳᠠᠩᠰᠠ ᠪᠠ ᠹᠠᠶᠢᠯ ᠤᠨ ᠵᠠᠮ ᠣᠷᠣᠬᠤ ᠦᠭᠡᠢ᠃',
+  'Copy details for help': 'ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠠᠪᠬᠤ ᠮᠡᠳᠡᠭᠡ ᠬᠠᠭᠤᠯᠬᠤ',
+  Copied: 'ᠬᠠᠭᠤᠯᠤᠯ᠎ᠠ',
+  Free: 'ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ',
+  'Connect in browser': 'ᠪᠷᠠᠤᠵᠧᠷ ᠲᠤ ᠬᠣᠯᠪᠣᠬᠤ',
+  'Get a key': 'ᠲᠦᠯᠬᠢᠭᠦᠷ ᠠᠪᠬᠤ',
+  'Paste your Gemini key': 'Gemini ᠲᠦᠯᠬᠢᠭᠦᠷ ᠢᠶᠡᠨ ᠨᠠᠭᠠᠬᠤ',
+  Connect: 'ᠬᠣᠯᠪᠣᠬᠤ',
+  'Connect with one button: sign up or sign in to OpenRouter in your browser and allow access.':
+    'ᠪᠷᠠᠤᠵᠧᠷ ᠲᠤ OpenRouter ᠳᠤ ᠪᠦᠷᠢᠳᠬᠡᠭᠦᠯᠬᠦ ᠪᠤᠶᠤ ᠨᠡᠪᠲᠡᠷᠡᠵᠦ ᠡᠷᠬᠡ ᠥᠭᠬᠦ ᠳᠦ ᠬᠣᠯᠪᠣᠭᠳᠠᠨ᠎ᠠ᠃',
+  'Make a key with your Google account and paste it here. Only for people aged 18 or older.':
+    'Google ᠳᠠᠩᠰᠠ ᠪᠠᠷ ᠢᠶᠠᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠦᠭᠦᠰᠬᠡᠵᠦ ᠡᠨᠳᠡ ᠨᠠᠭᠠᠨ᠎ᠠ᠃ 18 ᠪᠠ ᠲᠡᠭᠦᠨ ᠡᠴᠡ ᠳᠡᠭᠡᠭ᠍ᠰᠢ ᠨᠠᠰᠤᠲᠠᠢ ᠬᠦᠮᠦᠨ ᠳᠦ᠃',
+  'A key made in a Google project with billing turned on can be charged.':
+    'ᠲᠥᠯᠦᠪᠦᠷᠢ ᠢᠳᠡᠪᠬᠢᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ Google ᠲᠥᠰᠦᠯ ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠢ ᠬᠡᠷᠡᠭᠯᠡᠪᠡᠯ ᠲᠥᠯᠦᠪᠦᠷᠢ ᠭᠠᠷᠴᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃',
+  "While you use it for free, what you send may be used to improve that company's AI. Take care with documents that hold personal information.":
+    'ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠶ᠎ᠡ ᠳᠦ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠠᠭᠤᠯᠭ᠎ᠠ ᠶᠢ ᠲᠡᠷᠡ ᠺᠣᠮᠫᠠᠨᠢ ᠡᠢ ᠠᠢ ᠪᠠᠨ ᠰᠠᠶᠢᠵᠢᠷᠠᠭᠤᠯᠬᠤ ᠳᠤ ᠠᠰᠢᠭᠯᠠᠵᠤ ᠮᠡᠳᠡᠨ᠎ᠡ᠃ ᠬᠤᠪᠢ ᠬᠦᠮᠦᠨ ᠦ ᠮᠡᠳᠡᠭᠡ ᠲᠡᠢ ᠪᠠᠷᠢᠮᠲᠠ ᠳᠤ ᠪᠣᠯᠭᠣᠮᠵᠢᠲᠠᠢ ᠪᠠᠶᠢᠭᠠᠷᠠᠢ᠃',
+  'Before you use AI with your subscription': 'ᠵᠠᠬᠢᠶᠠᠯᠠᠭ᠎ᠠ ᠪᠠᠷ ᠡᠢ ᠠᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠴᠡ ᠡᠮᠦᠨ᠎ᠡ',
+  'Document content and your conversation are sent to Anthropic or OpenAI under your own account. Each request also carries the name, title and description of every skill set to “AI decides”; skills in use, and skill files the AI reads, go along with them.':
+    'ᠪᠠᠷᠢᠮᠲᠠ ᠶᠢᠨ ᠠᠭᠤᠯᠭ᠎ᠠ ᠪᠠ ᠶᠠᠷᠢᠶ᠎ᠠ ᠶᠢ ᠲᠠᠨ ᠤ ᠳᠠᠩᠰᠠ ᠪᠠᠷ Anthropic ᠪᠤᠶᠤ OpenAI ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠰᠡᠯᠲᠡ ᠪᠦᠷᠢ “ᠡᠢ ᠠᠢ ᠰᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ” ᠭᠡᠵᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠪᠦᠷᠢ ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠂ ᠭᠠᠷᠴᠠᠭ᠂ ᠲᠠᠶᠢᠯᠪᠤᠷᠢ ᠶᠢ ᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠶᠢᠭ᠎ᠠ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠪᠠ ᠡᠢ ᠠᠢ ᠶᠢᠨ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠶᠢᠨ ᠹᠠᠶᠢᠯ ᠴᠤ ᠬᠠᠮᠲᠤ ᠢᠯᠡᠭᠡᠭᠳᠡᠨ᠎ᠡ᠃',
+  'Whether that content is used to train AI is decided by your own account settings at that company.':
+    'ᠲᠡᠷᠡ ᠠᠭᠤᠯᠭ᠎ᠠ ᠶᠢ ᠡᠢ ᠠᠢ ᠰᠤᠷᠭᠠᠬᠤ ᠳᠤ ᠠᠰᠢᠭᠯᠠᠬᠤ ᠡᠰᠡᠬᠦ ᠨᠢ ᠲᠡᠷᠡ ᠺᠣᠮᠫᠠᠨᠢ ᠳᠠᠬᠢ ᠲᠠᠨ ᠤ ᠳᠠᠩᠰᠠ ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠠᠴᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠨ᠎ᠠ᠃',
+  'This app turns off conversation history saving in Codex, but Codex may still keep its own diagnostic logs on this PC.':
+    'ᠡᠨᠡ ᠠᠫᠫ Codex ᠳᠤ ᠶᠠᠷᠢᠶ᠎ᠠ ᠶᠢᠨ ᠲᠡᠦᠬᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠶᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠨ᠎ᠠ᠃ ᠭᠡᠪᠡᠴᠦ Codex ᠥᠪᠡᠷ ᠦᠨ ᠣᠨᠣᠰᠢᠯᠠᠭᠠᠨ ᠤ ᠪᠦᠷᠢᠳᠬᠡᠯ ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦᠲ᠋ᠧᠷ ᠲᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠮᠡᠳᠡᠨ᠎ᠡ᠃',
+  'In the PDF editor, AI page reading and document translation may send page images and the whole text of the document.':
+    'PDF ᠨᠠᠶᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ ᠲᠤ ᠡᠢ ᠠᠢ ᠪᠠᠷ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠤᠩᠰᠢᠭᠤᠯᠬᠤ ᠪᠠ ᠪᠠᠷᠢᠮᠲᠠ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠳᠤ ᠬᠠᠭᠤᠳᠠᠰᠤᠨ ᠤ ᠵᠢᠷᠤᠭ ᠪᠠ ᠪᠠᠷᠢᠮᠲᠠ ᠶᠢᠨ ᠪᠦᠬᠦ ᠪᠢᠴᠢᠪᠦᠷᠢ ᠢᠯᠡᠭᠡᠭᠳᠡᠵᠦ ᠮᠡᠳᠡᠨ᠎ᠡ᠃',
+  'Already use the Codex program on this PC? Connect with Codex':
+    'ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦᠲ᠋ᠧᠷ ᠲᠦ Codex ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ ᠦᠦ? Codex ᠪᠠᠷ ᠬᠣᠯᠪᠣᠬᠤ',
+  'Connect directly in the app, without Codex': 'ᠠᠫᠫ ᠠᠴᠠ ᠰᠢᠭᠤᠳ ᠬᠣᠯᠪᠣᠬᠤ',
+  'Signing in…': 'ᠨᠡᠪᠲᠡᠷᠡᠵᠦ ᠪᠠᠶᠢᠨ᠎ᠠ…',
+  'Cancel sign-in': 'ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠶᠢ ᠪᠤᠯᠢᠬᠤ',
+  'Waiting for the browser…': 'ᠪᠷᠠᠤᠵᠧᠷ ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠶᠢᠨ᠎ᠠ…',
+  'Connected · in use': 'ᠬᠣᠯᠪᠣᠭᠳᠠᠭᠰᠠᠨ · ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠶᠢᠨ᠎ᠠ',
+  'Use this AI': 'ᠡᠨᠡ ᠡᠢ ᠠᠢ ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ',
+  Disconnect: 'ᠬᠣᠯᠪᠣᠯᠲᠠ ᠰᠠᠯᠭᠠᠬᠤ',
+  '{remaining} of {limit} free requests left today':
+    'ᠥᠨᠥᠳᠦᠷ {limit} ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠬᠦᠰᠡᠯᠲᠡ ᠡᠴᠡ {remaining} ᠦᠯᠡᠳᠡᠯ᠎ᠡ',
 }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Localize the Mongol bichig first-run guide, make Home shortcuts and editor choice cards more compact, and clarify Mongolian action labels.
+
 - Refine the Mongol bichig interface from first launch through Home, Settings and Help. Improve editor rails, restore bottom controls, and make document direction and HTML tool menus easier to use.
 
 - Expand the Mongolian Cyrillic interface preview across Home, Settings, menus and editors. Localize shared AI counts and report Cyrillic coverage independently.

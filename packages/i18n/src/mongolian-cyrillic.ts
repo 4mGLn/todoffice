@@ -1,5 +1,11 @@
 // Mongolian Cyrillic interface translations, pending native-speaker review.
 export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
+  OK: 'За',
+  Accept: 'Зөвшөөрөх',
+  Agree: 'Санал нийлэх',
+  Proceed: 'Үргэлжлүүлэх',
+  'Got it': 'Ойлголоо',
+  Submit: 'Илгээх',
   ' (# stands for the automatic page number)': ' (# автомат хуудасны дугаарыг заана)',
   ' ({count} protected block(s) skipped)': ' ({count} хамгаалагдсан блок(ууд) таслагдсан)',
   ' ({n} pages)': ' ({n} хуудас)',
@@ -306,7 +312,7 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
     'Хариултад эх файлын нэр гарна. Нэр дээр дарж файлыг нээнэ',
   'Any assistant that reads SKILL.md folders': 'SKILL.md агуулсан хавтас уншдаг туслах',
   'Applied to the current selection.': 'Одоогийн сонголтонд хэрэглүүлнэ.',
-  Apply: 'Хэрэглэх',
+  Apply: 'Хэрэгжүүлэх',
   'Apply To All': 'Бүгдэд нь өргөдөл гаргах',
   'Apply or clear pending redactions before changing page structure.':
     'Хуудасны бүтэц өөрчлөгдөхөөс өмнө хүлээж байгаа засваруудыг хэрэгжүүлэх эсвэл арилгах.',

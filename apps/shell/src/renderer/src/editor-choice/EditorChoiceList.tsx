@@ -94,6 +94,11 @@ export function EditorChoiceList({
                 type="button"
                 className="ec-switch"
                 role="switch"
+                data-tip={
+                  lang === 'mn-Mong'
+                    ? [name, formats ?? editorPickText(lang, 'itemPdfToolsHint')].join(' · ')
+                    : undefined
+                }
                 aria-checked={on}
                 aria-labelledby={nameId}
                 aria-describedby={last ? reasonId : undefined}

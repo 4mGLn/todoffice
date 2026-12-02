@@ -109,9 +109,139 @@ html:lang(mn-Mong) .onb-slide:not(.active) {
   display: none;
 }
 
-html:lang(mn-Mong) .onb-slide[data-step='welcome'] :is(.onb-subtitle, .onb-body) {
-  max-width: 52ch;
+html:lang(mn-Mong) .onb-slide :is(.onb-title, .onb-subtitle, .onb-body, .onb-note) {
+  writing-mode: vertical-lr;
   letter-spacing: normal;
+  text-align: start;
+}
+
+html:lang(mn-Mong) .onb-slide .onb-art {
+  margin-bottom: 10px;
+}
+
+html:lang(mn-Mong) .onb-slide .onb-title {
+  height: 128px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+html:lang(mn-Mong) .onb-slide .onb-body-lead {
+  height: 88px;
+  font-size: 15px;
+}
+
+html:lang(mn-Mong) .onb-slide.active:is([data-step='pick'], [data-step='connect']) {
+  display: grid;
+  grid-template-columns: 48px max-content minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  column-gap: 14px;
+}
+
+html:lang(mn-Mong) .onb-slide :is(.onb-pick, .onb-connect, .onb-note) {
+  grid-column: 1 / -1;
+}
+
+html:lang(mn-Mong) .onb-slide :is(.onb-art-logo, .onb-art-badge) {
+  width: 48px;
+  height: 48px;
+}
+
+html:lang(mn-Mong) .onb-slide .onb-art-badge svg {
+  width: 44px;
+  height: 44px;
+}
+
+html:lang(mn-Mong) .onb-slide.active:is([data-step='welcome'], [data-step='done']) {
+  flex-direction: row;
+  gap: clamp(8px, 3vw, 24px);
+  align-items: flex-start;
+}
+
+html:lang(mn-Mong)
+  .onb-slide:is([data-step='welcome'], [data-step='done'])
+  :is(.onb-title, .onb-subtitle, .onb-body) {
+  height: clamp(140px, 37dvh, 240px);
+  margin: 0;
+}
+
+html:lang(mn-Mong) .onb-slide:is([data-step='welcome'], [data-step='done']) .onb-title {
+  font-size: 28px;
+}
+
+html:lang(mn-Mong) .onb-slide .onb-note {
+  height: 94px;
+}
+
+html:lang(mn-Mong) .onb-nav button {
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-lr;
+  min-width: 42px;
+  height: 76px;
+  padding: 6px;
+  font-family: var(--mongolian-ui-font);
+  letter-spacing: normal;
+}
+
+html:lang(mn-Mong) .onb-connect .ai-sub-guide-question,
+html:lang(mn-Mong)
+  .onb-connect
+  .ai-sub-guide-path
+  :is(.ai-sub-guide-path-title, .ai-sub-guide-path-body) {
+  writing-mode: vertical-lr;
+  text-align: start;
+}
+
+html:lang(mn-Mong) .onb-connect .ai-sub-guide-question {
+  height: 84px;
+}
+
+html:lang(mn-Mong) .onb-connect .ai-sub-guide-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 152px), 1fr));
+  gap: 8px;
+}
+
+html:lang(mn-Mong) .onb-connect .ai-sub-guide-path {
+  flex-direction: row;
+  justify-content: flex-start;
+  min-height: 148px;
+}
+
+html:lang(mn-Mong) .onb-connect .ai-sub-guide-path-head {
+  align-items: flex-start;
+}
+
+html:lang(mn-Mong) .onb-connect .ai-sub-guide-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+html:lang(mn-Mong) .onb-connect .ai-sub-guide-info > :is(button, p) {
+  writing-mode: vertical-lr;
+  height: 88px;
+  margin: 0;
+}
+
+html:lang(mn-Mong) .onb-connect .free-ai-card > :is(.ai-sub-note, .ai-sub-detail),
+html:lang(mn-Mong) .onb-connect .free-ai-privacy {
+  writing-mode: vertical-lr;
+  height: 90px;
+}
+
+html:lang(mn-Mong) .onb-connect .ai-sub-guide-path:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+html:lang(mn-Mong)
+  .onb-connect
+  .ai-sub-guide-path
+  :is(.ai-sub-guide-path-title, .ai-sub-guide-path-body) {
+  height: 124px;
 }
 
 html:lang(mn-Mong) .onb-footer {
@@ -137,6 +267,10 @@ html:lang(mn-Mong) .onb-dot::after {
 
 html:lang(mn-Mong) .onb-dot.active::after {
   background: var(--onb-btn-primary);
+}
+
+html:lang(mn-Mong) .onb-dot:hover:not(:disabled)::after {
+  background: var(--onb-brand);
 }
 
 @keyframes onb-slide-in {

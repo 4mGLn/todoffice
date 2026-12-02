@@ -1,7 +1,7 @@
 {
   "status": "draft-native-review-required",
   "date": "2026-11-24",
-  "scope": "Home navigation, document cards, primary ribbon tabs and settings names; not the full application",
+  "scope": "Home navigation, document cards, primary ribbon tabs and settings names, and the first-run guide; not the full application",
   "authorship": "TodOffice authored contextual drafts; existing source-backed translations win on collisions",
   "spellingSource": {
     "url": "https://github.com/suragch/mongolian-datasets/tree/bccea69accbcba06e503cb55d8176f55c56a3d68/eck",
@@ -70,7 +70,7 @@
       }
     }
   },
-  "catalogEntries": 232,
+  "catalogEntries": 318,
   "reusedDrafts": {
     "Quick start": "Mongol bichig title of the existing getting-started topic in apps/shell/src/renderer/src/i18n/help/help-titles.ts",
     "Mind map": "Case variant of Mind Map in the same catalog",

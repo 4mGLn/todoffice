@@ -25,7 +25,7 @@ test('Mongol bichig settings are vertical and locale switching preserves documen
     expect(account!.x + account!.width).toBeLessThanOrEqual(sidebar!.x + sidebar!.width + 1)
     expect(account!.y + account!.height).toBeLessThanOrEqual(sidebar!.y + sidebar!.height + 1)
     await expect(home.locator('.quick-card .ai-chip')).toHaveCount(0)
-    for (const width of [1360, 1000]) {
+    for (const width of [1360, 1000, 760]) {
       await launched.app.evaluate(({ BrowserWindow }, width) => {
         BrowserWindow.getAllWindows()[0].setSize(width, 900)
       }, width)
@@ -38,7 +38,7 @@ test('Mongol bichig settings are vertical and locale switching preserves documen
       expect(cards.length).toBeGreaterThan(3)
       for (const card of cards) {
         expect(Math.abs(card.width - cards[0].width)).toBeLessThan(1)
-        expect(card.height).toBe(176)
+        expect(card.height).toBe(132)
       }
       const sidebarMetrics = await home
         .locator('.sidebar')
@@ -61,6 +61,16 @@ test('Mongol bichig settings are vertical and locale switching preserves documen
     await launched.app.evaluate(({ BrowserWindow }) =>
       BrowserWindow.getAllWindows()[0].setSize(1360, 900),
     )
+    const firstShortcut = home.locator('.quick-card').first()
+    const restingFill = await firstShortcut.evaluate(
+      (node) => getComputedStyle(node).backgroundColor,
+    )
+    await firstShortcut.hover()
+    await expect
+      .poll(() => firstShortcut.evaluate((node) => getComputedStyle(node).backgroundColor))
+      .not.toBe(restingFill)
+    await expect(home.locator('.ui-screentip')).toContainText('.docx')
+    await home.screenshot({ path: test.info().outputPath('mongolian-home-hover.png') })
 
     await home.locator('.account-btn').click()
     const dialog = home.locator('.set-dialog')

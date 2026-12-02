@@ -18,6 +18,33 @@ import {
 } from '../src/index'
 
 describe('Mongolian script identity', () => {
+  it('distinguishes a generic acknowledgment from a yes response and an explicit action', () => {
+    const actions = {
+      OK: 'За',
+      Yes: 'Тийм',
+      No: 'Үгүй',
+      Cancel: 'Цуцлах',
+      Confirm: 'Баталгаажуулах',
+      Accept: 'Зөвшөөрөх',
+      Agree: 'Санал нийлэх',
+      Continue: 'Үргэлжлүүлэх',
+      Proceed: 'Үргэлжлүүлэх',
+      'Got it': 'Ойлголоо',
+      Done: 'Дууссан',
+      Apply: 'Хэрэгжүүлэх',
+      Save: 'Хадгалах',
+      Submit: 'Илгээх',
+      Dismiss: 'Хаах',
+    }
+    for (const [english, cyrillic] of Object.entries(actions)) {
+      expect(mongolianMessage('mn-Cyrl', english).text).toBe(cyrillic)
+      expect(mongolianMessage('mn-Mong', english).text).toMatch(/\p{Script=Mongolian}/u)
+    }
+    const traditionalAcknowledgments = ['OK', 'Yes', 'Confirm', 'Accept', 'Got it'].map(
+      (english) => mongolianMessage('mn-Mong', english).text,
+    )
+    expect(new Set(traditionalAcknowledgments).size).toBe(traditionalAcknowledgments.length)
+  })
   it.each([
     ['mn', 'mn-Cyrl'],
     ['mn-MN', 'mn-Cyrl'],
