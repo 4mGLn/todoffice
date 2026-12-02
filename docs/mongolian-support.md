@@ -29,6 +29,8 @@ URLs, passwords, numeric values and code remain horizontal. Latin fallback strin
 
 ## Translation coverage and sources
 
+For development and testing, the [Mongolian localization skill](../.agents/skills/mongolian-localization/SKILL.md) compares missing messages across both editions and guides updates to UI text and in-app help.
+
 The initial source-backed catalogs contain 32 Cyrillic entries and 8 traditional-script entries. Title-case aliases are counted separately; these are not counts of fully translated screens. On 2026-11-24, 229 separately identified contextual traditional-script drafts were added for primary navigation, cards, ribbon tabs/actions and Settings. Existing source-backed terms take precedence. Unmapped interface messages continue to use English fallback. The language picker and settings identify this preview status.
 
 The [source and help review](mongolian-localization-review.md) records pinned AOSP, Mongol Library and Chimee-iOS sources, resource contexts and licenses. A published translation is evidence of actual use, not independent native-speaker approval of its use in an office suite. Ambiguous terms need contextual review.

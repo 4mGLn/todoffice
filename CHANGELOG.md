@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a contributor skill to compare Mongol bichig and Mongolian Cyrillic translation gaps and verify both editions when changing UI text or in-app help.
+
 - Draw underlines on the right of Mongol bichig text in the vertical Docs editor.
 
 - Localize the Mongol bichig first-run guide, make Home shortcuts and editor choice cards more compact, and clarify Mongolian action labels.

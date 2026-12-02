@@ -14,6 +14,7 @@ This directory is the root of both the Git repository and the npm workspace. Run
 
 - Read the `AGENTS.md` closest to the directory you are working in and the task-specific documents below. See `docs/repository-layout.md` for the layout and development commands.
 - For tasks spanning several requirements, files or revisions, use `.agents/skills/qera4mgln/SKILL.md` to connect each requirement to its evidence and verification result. Use the optional API runner only when the user specifically asks for it.
+- When developing, testing or verifying changes that affect user-facing text or in-app help, use `.agents/skills/mongolian-localization/SKILL.md` to compare translation gaps across both Mongolian editions and fill them on the affected surfaces. Use it for full Mongolian translation audits as well.
 - Before reporting completion, use `.agents/skills/verify-work/SKILL.md` to check the entry points affected by the change. Keep repository skills in `.agents/skills/`, the source of the distributed CLI skill in `.agents/skills/todoffice/`, and the app's built-in skills in `apps/shell/resources/builtin-skills/`.
 - After changing a skill, run the official validator with `npm run check:agent-skills`. Installation instructions are in `docs/repository-layout.md`.
 - Follow `.agents/skills/a2a-delegation/SKILL.md` when discovering A2A peers, delegating work or retrieving results.
