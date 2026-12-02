@@ -23,6 +23,8 @@ test('Mongol bichig settings are vertical and locale switching preserves documen
     const sidebar = await home.locator('.sidebar').boundingBox()
     expect(account!.x).toBeGreaterThanOrEqual(sidebar!.x)
     expect(account!.x + account!.width).toBeLessThanOrEqual(sidebar!.x + sidebar!.width + 1)
+    expect(account!.y + account!.height).toBeLessThanOrEqual(sidebar!.y + sidebar!.height + 1)
+    await expect(home.locator('.quick-card .ai-chip')).toHaveCount(0)
     for (const width of [1360, 1000]) {
       await launched.app.evaluate(({ BrowserWindow }, width) => {
         BrowserWindow.getAllWindows()[0].setSize(width, 900)
@@ -42,6 +44,18 @@ test('Mongol bichig settings are vertical and locale switching preserves documen
         .locator('.sidebar')
         .evaluate((el) => ({ width: el.clientWidth, scrollWidth: el.scrollWidth }))
       expect(sidebarMetrics.scrollWidth).toBeLessThanOrEqual(sidebarMetrics.width)
+      const quickStart = await home.locator('.quick-start').evaluate((el) => {
+        const title = el.querySelector('.hero-title')!.getBoundingClientRect()
+        const grid = el.querySelector('.quick-cards')!.getBoundingClientRect()
+        return {
+          titleRight: title.right,
+          gridLeft: grid.left,
+          titleTop: title.top,
+          gridTop: grid.top,
+        }
+      })
+      expect(quickStart.titleRight).toBeLessThanOrEqual(quickStart.gridLeft)
+      expect(quickStart.titleTop).toBeLessThan(quickStart.gridTop + 16)
       await home.screenshot({ path: test.info().outputPath(`mongolian-home-${width}.png`) })
     }
     await launched.app.evaluate(({ BrowserWindow }) =>
@@ -59,10 +73,54 @@ test('Mongol bichig settings are vertical and locale switching preserves documen
         throw new Error('Bundled Mongolian font did not load')
     })
     await home.screenshot({ path: test.info().outputPath('mongolian-settings-initial.png') })
-    const fields = await home
-      .locator('.set-pane > .set-field')
-      .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width))
-    for (const width of fields) expect(width).toBe(144)
+    const general = home.locator('.set-pane[data-section="general"]')
+    for (const width of [1000, 1360]) {
+      await launched.app.evaluate(
+        ({ BrowserWindow }, width) => BrowserWindow.getAllWindows()[0].setSize(width, 900),
+        width,
+      )
+      const fields = await general.evaluate((pane) => ({
+        horizontalOverflow: pane.scrollWidth - pane.clientWidth,
+        cards: [...pane.querySelectorAll(':scope > .set-field:not(.set-home-kinds)')].map(
+          (field) => {
+            const rect = field.getBoundingClientRect()
+            return { width: rect.width, height: rect.height }
+          },
+        ),
+        homeKindsWidth: pane.querySelector('.set-home-kinds')!.getBoundingClientRect().width,
+      }))
+      expect(fields.horizontalOverflow).toBe(0)
+      expect(fields.cards.length).toBeGreaterThan(3)
+      for (const field of fields.cards) {
+        expect(field.width).toBeGreaterThanOrEqual(144)
+        expect(field.height).toBeLessThanOrEqual(280)
+      }
+      expect(fields.homeKindsWidth).toBeGreaterThan(2 * fields.cards[0].width)
+      await home.screenshot({ path: test.info().outputPath(`mongolian-settings-${width}.png`) })
+    }
+    const tabsWithoutAi = await home.locator('.set-nav-item').all()
+    for (const [index, tab] of tabsWithoutAi.entries()) {
+      await tab.click()
+      await expect(tab).toHaveAttribute('aria-current', 'true')
+      const overflow = await dialog
+        .locator('.set-pane')
+        .evaluate((pane) => pane.scrollWidth - pane.clientWidth)
+      expect(overflow).toBe(0)
+      await home.screenshot({ path: test.info().outputPath(`mongolian-settings-tab-${index}.png`) })
+    }
+    await tabsWithoutAi[0].click()
+    await expect(dialog.locator('.set-dd-literal .gs-dd-btn')).toHaveCSS(
+      'writing-mode',
+      'horizontal-tb',
+    )
+    const resetHomeKinds = dialog.locator('.set-home-kinds-head > .set-btn:lang(en)')
+    await expect(resetHomeKinds).toHaveCSS('writing-mode', 'horizontal-tb')
+    const sheetsToggle = dialog.locator('.set-home-kind[data-kind="xlsx"]').getByRole('switch')
+    const sheetsCaption = home.locator('.quick-card .quick-sub').filter({ hasText: /^\.xlsx$/ })
+    await sheetsToggle.click()
+    await expect(sheetsCaption).toHaveCount(0)
+    await sheetsToggle.click()
+    await expect(sheetsCaption).toHaveCount(1)
     const overflowingControls = await home.locator('.set-pane > .set-field').evaluateAll((nodes) =>
       nodes.flatMap((node) => {
         const parent = node.getBoundingClientRect()

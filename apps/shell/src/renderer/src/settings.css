@@ -1378,6 +1378,378 @@
   margin-left: 6px;
 }
 
+/* Give the vertical labels space without stretching each setting to the dialog height. */
+html:lang(mn-Mong) .set-dialog {
+  position: relative;
+}
+
+html:lang(mn-Mong) .set-dialog .set-header {
+  padding: 24px 14px;
+  background: var(--bg-content);
+  border-right: 1px solid var(--border-subtle);
+}
+
+html:lang(mn-Mong) .set-dialog .set-close {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  background: var(--surface-subtle);
+}
+
+html:lang(mn-Mong) .set-dialog .set-nav {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(132px, auto);
+  width: 128px;
+  padding: 16px 8px;
+  align-content: start;
+  border-right: 1px solid var(--border-subtle);
+}
+
+html:lang(mn-Mong) .set-dialog .set-nav-item {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 132px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+html:lang(mn-Mong) .set-dialog .set-nav-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards > .set-pane-title {
+  grid-column: 1 / -1;
+  height: 74px;
+  padding: 0 0 0 4px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards[data-section='about'] > .set-field-desc {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards > .set-field {
+  width: auto;
+  min-width: 0;
+  min-height: 218px;
+  gap: 8px;
+  background: var(--bg-content);
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards > .set-field > .set-field-text {
+  flex: 1 1 auto;
+  min-height: 94px;
+  max-height: 150px;
+  line-height: 1.35;
+  scrollbar-width: thin;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-field-text .set-field-stack {
+  max-height: none;
+  overflow: visible;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-field-label {
+  font-size: 18px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards [data-mongolian-preview] {
+  margin: 0 6px;
+  color: var(--text-muted);
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-field-text .set-field-value {
+  width: max-content;
+  max-width: 106px;
+  height: auto;
+  padding: 0;
+  text-align: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-dd {
+  inline-size: 94px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-dd .gs-dd-btn {
+  height: 94px;
+  inline-size: 94px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 15px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-dd .gs-dd-btn:hover {
+  border-color: var(--accent);
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-dd .gs-dd-value {
+  white-space: normal;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-dd-literal {
+  writing-mode: horizontal-tb;
+  inline-size: min(132px, 100%);
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-dd-literal :is(.gs-dd-btn, .gs-dd-pop) {
+  writing-mode: horizontal-tb;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-dd-literal .gs-dd-btn {
+  height: 36px;
+  inline-size: 100%;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-dd-literal .gs-dd-value {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards > .set-field > .set-btn {
+  writing-mode: vertical-lr;
+  justify-content: center;
+  height: 76px;
+  padding: 5px;
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane-cards
+  > .set-field:where(:has(.set-field-desc):not(:has([data-mongolian-preview]))) {
+  grid-column: span 2;
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane-cards
+  > :is(.set-home-kinds, .set-adv-confirm, .set-sub-failed),
+html:lang(mn-Mong) .set-dialog .set-pane-cards > .set-field:has(> .set-slides-fonts-body) {
+  grid-column: 1 / -1;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards :is(.set-home-kinds-body, .set-slides-fonts-body) {
+  writing-mode: horizontal-tb;
+  display: flex;
+  max-height: none;
+  gap: 10px;
+  overflow: visible;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kinds-head > .set-field-stack {
+  display: flex;
+  flex-direction: row;
+  min-width: 0;
+  max-height: none;
+  gap: 12px;
+  overflow: visible;
+  writing-mode: horizontal-tb;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kinds-head .set-field-label {
+  writing-mode: vertical-lr;
+  height: 92px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kinds-head .set-field-desc {
+  max-width: 54ch;
+  margin: 0;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kinds-head > .set-btn {
+  width: auto;
+  height: 80px;
+  writing-mode: vertical-lr;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kinds-head > .set-btn:lang(en) {
+  height: auto;
+  min-height: 36px;
+  max-width: 40%;
+  padding: 6px 10px;
+  writing-mode: horizontal-tb;
+  white-space: normal;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kinds-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 4px;
+  padding: 4px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kind {
+  min-width: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kind-name {
+  writing-mode: vertical-lr;
+  flex: 1 1 auto;
+  height: 86px;
+  padding-top: 4px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane-cards .set-home-kind-sub {
+  writing-mode: horizontal-tb;
+  display: inline-block;
+  margin: 4px 0 0;
+}
+
+/* These panes include longer English fallback explanations and literal commands. */
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane:is([data-section='editorChoice'], [data-section='integrations']) {
+  flex-direction: column;
+}
+
+html:lang(mn-Mong) .set-dialog .es-section > .set-pane-title,
+html:lang(mn-Mong) .set-dialog .set-pane[data-section='integrations'] > .set-pane-title {
+  writing-mode: vertical-lr;
+  align-self: start;
+  height: 94px;
+  margin: 0;
+  padding: 0 0 0 4px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+html:lang(mn-Mong) .set-dialog .es-section > :is(.es-lead, .es-note) {
+  margin: 10px 0;
+}
+
+html:lang(mn-Mong) .set-dialog .es-section .ec-row-name[data-mongol-label] {
+  writing-mode: vertical-lr;
+  height: 72px;
+  font-weight: 400;
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane[data-section='integrations']
+  :is(.set-field-text, .set-field-stack) {
+  writing-mode: horizontal-tb;
+  display: flex;
+  max-height: none;
+  overflow: visible;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane[data-section='integrations'] .set-intg-hero-steps {
+  flex-wrap: wrap;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane[data-section='integrations'] .set-intg-hero-steps li {
+  min-width: min(220px, 100%);
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane[data-section='integrations'] .set-intg-row .set-field {
+  flex-wrap: wrap;
+}
+
+/* Connection explanations, provider names and settings values read across the pane. */
+html:lang(mn-Mong) .set-dialog .set-pane:is([data-section='account'], [data-section^='ai']) {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 20px 54px 24px 58px;
+  scroll-padding-top: 20px;
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane:is([data-section='account'], [data-section^='ai'])
+  > .set-pane-title {
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane:is([data-section='account'], [data-section^='ai'])
+  > .set-field {
+  width: auto;
+  flex-flow: row wrap;
+  align-items: center;
+  background: var(--bg-content);
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane:is([data-section='account'], [data-section^='ai'])
+  :is(.set-field-text, .set-field-stack) {
+  display: flex;
+  max-height: none;
+  overflow: visible;
+  writing-mode: horizontal-tb;
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane:is([data-section='account'], [data-section^='ai'])
+  .set-field-label {
+  font-size: 14px;
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane:is([data-section='account'], [data-section^='ai'])
+  .set-field-desc {
+  margin-left: 0;
+  font-size: 13px;
+}
+
+html:lang(mn-Mong)
+  .set-dialog
+  .set-pane:is([data-section='account'], [data-section^='ai'])
+  > .set-field
+  :is(.set-btn, .set-field-value) {
+  width: auto;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane[data-section^='ai'] .gs-dd {
+  writing-mode: horizontal-tb;
+  inline-size: min(18rem, 100%);
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane[data-section^='ai'] .gs-dd-btn {
+  width: 100%;
+  height: auto;
+  min-height: 32px;
+  inline-size: 100%;
+  justify-content: space-between;
+}
+
+html:lang(mn-Mong) .set-dialog .set-pane[data-section^='ai'] .gs-dd-pop {
+  writing-mode: horizontal-tb;
+}
+
 /* Settings › General "AI slide fonts": four mode cards, each drawn in its own fonts */
 .set-slides-fonts-body {
   flex: 1;

@@ -239,3 +239,125 @@
   font-weight: 650;
   margin: 14px 0 6px;
 }
+
+.help-root:lang(mn-Mong)
+  :is(.help-search, .help-group-title, .help-topic, .help-article:lang(mn-Mong)) {
+  font-family: var(--mongolian-ui-font);
+  letter-spacing: normal;
+}
+
+.help-root:lang(mn-Mong) .help-side {
+  width: clamp(180px, 24vw, 278px);
+}
+
+.help-root:lang(mn-Mong) .help-group {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 6px;
+  padding: 10px 0;
+  border-block-end: 1px solid var(--help-line-faint);
+}
+
+.help-root:lang(mn-Mong) .help-group-title {
+  margin: 0;
+  padding-inline: 8px;
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.help-root:lang(mn-Mong) .help-group-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+  gap: 5px;
+}
+
+.help-root:lang(mn-Mong) :is(.help-group-title, .help-topic):lang(mn-Mong) {
+  writing-mode: vertical-lr;
+  text-align: start;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.help-root:lang(mn-Mong) .help-topic {
+  min-height: 114px;
+  padding: 8px 5px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.help-root:lang(mn-Mong) .help-topic.active {
+  box-shadow: inset 0 0 0 1px var(--help-line);
+}
+
+.help-root:lang(mn-Mong) .help-topic:lang(en) {
+  grid-column: span 2;
+  text-align: center;
+}
+
+.help-main:has(> .help-article:lang(mn-Mong)) {
+  writing-mode: vertical-lr;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  scroll-padding-block: 30px;
+}
+
+.help-main:has(> .help-article:lang(mn-Mong)):focus-visible {
+  outline: 2px solid var(--help-accent);
+  outline-offset: -2px;
+}
+
+.help-article:lang(mn-Mong) {
+  box-sizing: border-box;
+  width: max-content;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(18px, 4vh, 40px) clamp(20px, 4vw, 42px);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.help-article:lang(mn-Mong) :is(h1, .ai-md > :is(p, ul, ol, blockquote)) {
+  margin: 0;
+  margin-block-end: 0.7em;
+}
+
+.help-article:lang(mn-Mong) .ai-md-h2 {
+  margin-block-start: 1.1em;
+  padding: 0;
+  padding-block-end: 0.35em;
+  border: 0;
+  border-block-end: 1px solid var(--help-line-soft);
+  letter-spacing: normal;
+}
+
+.help-article:lang(mn-Mong) .help-toc {
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin: 0;
+  margin-block: 10px 24px;
+}
+
+.help-article:lang(mn-Mong) .help-toc-title:lang(en) {
+  writing-mode: horizontal-tb;
+  font-family: system-ui, sans-serif;
+}
+
+.help-article:lang(mn-Mong) .help-toc-item {
+  max-inline-size: 100%;
+  padding: 5px;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: start;
+}
+
+.help-article:lang(mn-Mong) .ai-md-pre {
+  writing-mode: horizontal-tb;
+  max-width: min(480px, 60vw);
+}
+
+.help-article:lang(mn-Mong) .ai-md-img {
+  max-width: 60vw;
+  max-height: 60vh;
+  object-fit: contain;
+}

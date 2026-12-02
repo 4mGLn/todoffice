@@ -75,6 +75,12 @@ describe('Mongolian preview dictionaries', () => {
     expect(mongolianMessage('mn-Mong', 'AI PDF').text).toBe('ᠫᠢ ᠳᠢ ᠡᠹ')
     expect(mongolianMessage('mn-Mong', 'Styles').text).toBe('ᠰᠲᠠᠶᠢᠯ')
     expect(mongolianMessage('mn-Mong', 'AI Markdown').text).toBe('ᠮᠠᠷᠺᠳᠠᠤᠨ')
+    expect(mongolianMessage('mn-Mong', 'Quick start').text).toBe('ᠲᠦᠷᠭᠡᠨ ᠡᠬᠢᠯᠡᠯ')
+    expect(mongolianMessageReview('mn-Mong', 'Quick start')).toBe('draft')
+    expect(mongolianMessage('mn-Mong', 'Mind map')).toEqual(mongolianMessage('mn-Mong', 'Mind Map'))
+    expect(mongolianMessage('mn-Mong', 'Auto save')).toEqual(
+      mongolianMessage('mn-Mong', 'Auto Save'),
+    )
     expect(getMongolianTranslationCoverage().draftReview).toBe('native-review-required')
   })
   it('uses independent real strings, rather than an English or Cyrillic alias', () => {

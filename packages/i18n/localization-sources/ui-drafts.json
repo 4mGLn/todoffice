@@ -70,7 +70,12 @@
       }
     }
   },
-  "catalogEntries": 229,
+  "catalogEntries": 232,
+  "reusedDrafts": {
+    "Quick start": "Mongol bichig title of the existing getting-started topic in apps/shell/src/renderer/src/i18n/help/help-titles.ts",
+    "Mind map": "Case variant of Mind Map in the same catalog",
+    "Auto save": "Case variant of Auto Save in the same catalog"
+  },
   "notes": "Dictionary spellings are not proof of context-specific UI translation quality. No automatic whole-document transliteration is performed.",
   "namingPolicy": "Familiar Mongolian for basic actions; explicit English-sound Mongol bichig loan spellings for specialist names. Drafts, not standardized transliteration. File extensions, protocol identifiers and font values stay exact.",
   "loanwordDisplayDrafts": {

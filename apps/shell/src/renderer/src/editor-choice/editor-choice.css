@@ -45,6 +45,30 @@
   color: var(--text);
 }
 
+html:lang(mn-Mong) .ec-list-wrap {
+  writing-mode: horizontal-tb;
+  font-family: var(--mongolian-ui-font);
+}
+
+html:lang(mn-Mong) .ec-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 8px;
+}
+
+html:lang(mn-Mong) .ec-list .ec-row {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-subtle);
+}
+
+html:lang(mn-Mong) .ec-row-name[data-mongol-label] {
+  writing-mode: vertical-lr;
+  max-height: 88px;
+  align-self: flex-start;
+  font-weight: 400;
+}
+
 .ec-row[data-on='false'] .ec-row-name {
   color: var(--text-muted);
 }

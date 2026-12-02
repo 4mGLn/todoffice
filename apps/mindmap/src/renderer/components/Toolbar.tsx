@@ -135,7 +135,7 @@ export function Toolbar(p: ToolbarProps) {
           disabled={p.disabled}
           onClick={p.onSaveAs}
         >
-          {t('saveAs')}
+          <span>{t('saveAs')}</span>
         </button>
         <button
           type="button"

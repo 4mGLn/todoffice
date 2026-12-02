@@ -13913,3 +13913,115 @@ tr > .page-gap-cut {
 .layout-writing-direction select {
   max-width: 170px;
 }
+
+/* Keep measurements upright and arrange the fields in compact pairs. */
+html:lang(mn-Mong) .ribbon .layout-para {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+html:lang(mn-Mong) .ribbon .layout-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 6px;
+}
+
+html:lang(mn-Mong) .ribbon .layout-num {
+  writing-mode: horizontal-tb;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 64px 28px;
+  justify-items: center;
+  gap: 3px;
+}
+
+html:lang(mn-Mong) .ribbon .layout-num > span:first-child {
+  width: auto;
+  max-width: 100%;
+  max-height: 64px;
+  align-self: center;
+  text-align: center;
+  white-space: normal;
+}
+
+html:lang(mn-Mong) .ribbon .layout-num input {
+  writing-mode: horizontal-tb;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  text-align: center;
+}
+
+html:lang(mn-Mong) .ribbon .layout-writing-direction-mongol {
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  min-height: 96px;
+  gap: 4px;
+  padding: 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+html:lang(mn-Mong) .ribbon .layout-writing-direction-mongol > span:first-child {
+  writing-mode: vertical-lr;
+  align-self: center;
+  font-size: 13px;
+}
+
+html:lang(mn-Mong) .ribbon .layout-direction-select.gs-dd {
+  writing-mode: horizontal-tb;
+  inline-size: auto;
+  flex: 1;
+}
+
+html:lang(mn-Mong) .ribbon .layout-direction-select .gs-dd-btn {
+  writing-mode: horizontal-tb;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-inline-size: 0;
+  padding: 4px 2px;
+}
+
+html:lang(mn-Mong) .ribbon .layout-direction-select .gs-dd-value {
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+html:lang(mn-Mong) .ribbon .layout-direction-select .gs-dd-value [data-mongol-script] {
+  max-height: 84px;
+}
+
+html:lang(mn-Mong) .ribbon .layout-direction-select .gs-dd-value > :not([data-mongol-script]) {
+  font-size: 11px;
+}
+
+html:lang(mn-Mong) .ribbon .layout-direction-select .gs-dd-pop {
+  writing-mode: horizontal-tb;
+  top: anchor(top);
+  left: calc(anchor(right) + 6px);
+  width: 165px;
+}
+
+html:lang(mn-Mong) .ribbon .layout-direction-select .gs-dd-item {
+  writing-mode: horizontal-tb;
+  justify-content: center;
+  min-height: 36px;
+  white-space: normal;
+  text-align: center;
+}
+
+html:lang(mn-Mong) .ribbon .layout-direction-select .gs-dd-item [data-mongol-script] {
+  max-height: 94px;
+}
+
+html:lang(mn-Mong) .ribbon :is(.layout-num, .layout-direction-select) [data-mongol-script] {
+  writing-mode: vertical-lr;
+}

@@ -82,6 +82,7 @@ export function HomeKindsField({ off = [] }: { off?: readonly EditorItemId[] }) 
   const [settings, update] = useHomeKinds()
   const listed = shownHomeKinds(settings, off)
   const isFirstOrder = homeKindsInFirstOrder(listed)
+  const resetOrder = homeKindsText(lang, 'homeKindsReset')
 
   return (
     <div className="set-field set-field-top set-home-kinds" data-testid="home-kinds">
@@ -93,10 +94,13 @@ export function HomeKindsField({ off = [] }: { off?: readonly EditorItemId[] }) 
           </div>
           <button
             className="set-btn"
+            lang={
+              lang === 'mn-Mong' && !/\p{Script=Mongolian}/u.test(resetOrder) ? 'en' : undefined
+            }
             disabled={isFirstOrder}
             onClick={() => update(resetShownHomeKinds(settings, listed))}
           >
-            {homeKindsText(lang, 'homeKindsReset')}
+            {resetOrder}
           </button>
         </div>
         <ul className="set-home-kinds-list">

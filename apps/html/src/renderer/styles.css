@@ -3831,3 +3831,37 @@ html.genoffice-popover-open .ribbon-tabs {
   min-width: 0;
   box-sizing: border-box;
 }
+
+/* Keep HTML's padded autosave control within the Mongol bichig rail. */
+html:lang(mn-Mong) .ribbon .autosave-toggle {
+  box-sizing: border-box;
+}
+
+html:lang(mn-Mong) .ribbon .rb-sep {
+  display: none;
+}
+
+html:lang(mn-Mong) .ribbon :is(.rb-view, .rb-menu-wrap) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+html:lang(mn-Mong) .ribbon .rb-view {
+  justify-content: flex-start;
+  height: auto;
+  min-height: 30px;
+  padding: 4px 6px;
+  text-align: left;
+  white-space: normal;
+}
+
+html:lang(mn-Mong) .ribbon .rb-view > svg {
+  flex: none;
+}
+
+html:lang(mn-Mong) .ribbon :is(.rb-menu, .table-picker) {
+  top: anchor(top);
+  left: calc(anchor(right) + 8px);
+  position-try-fallbacks: flip-block, flip-inline;
+}

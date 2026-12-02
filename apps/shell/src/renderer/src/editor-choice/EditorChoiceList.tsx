@@ -69,7 +69,13 @@ export function EditorChoiceList({
           return (
             <li key={item} className="ec-row" data-item={item} data-on={on}>
               <div className="ec-row-text">
-                <span className="ec-row-name" id={nameId}>
+                <span
+                  className="ec-row-name"
+                  id={nameId}
+                  data-mongol-label={
+                    lang === 'mn-Mong' && /\p{Script=Mongolian}/u.test(name) ? '' : undefined
+                  }
+                >
                   {name}
                 </span>
                 <span className="ec-row-hint">

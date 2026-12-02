@@ -211,7 +211,7 @@ export function Ribbon(p: Props) {
           onMouseDown={(e) => e.preventDefault()}
           onClick={p.onSaveAs}
         >
-          {t('saveAs')}
+          <span>{t('saveAs')}</span>
         </button>
         <button
           type="button"

@@ -463,3 +463,32 @@ body {
   padding: 10px 22px;
   border-top: 1px solid var(--border-subtle);
 }
+
+/* The translated title and Close label use the script's upright columns.
+ * Tool descriptions and options can still fall back to English. */
+.pt:lang(mn-Mong) .pt-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding-block: 12px;
+}
+
+.pt:lang(mn-Mong) .pt-title {
+  writing-mode: vertical-lr;
+  font-family: var(--mongolian-ui-font);
+  inline-size: max-content;
+  max-inline-size: 140px;
+  margin: 0;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.pt:lang(mn-Mong) .pt-foot .pt-btn {
+  writing-mode: vertical-lr;
+  font-family: var(--mongolian-ui-font);
+  width: 38px;
+  height: auto;
+  min-height: 60px;
+  padding: 6px;
+}

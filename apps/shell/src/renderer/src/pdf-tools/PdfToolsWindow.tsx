@@ -365,8 +365,10 @@ export function PdfToolsWindow({ lang }: { lang: Lang }) {
     <div className="pt">
       <header className="pt-head">
         <h1 className="pt-title">{t('windowTitle')}</h1>
-        <p className="pt-intro">{t('intro')}</p>
-        <p className="pt-local">{t('localNote')}</p>
+        <div className="pt-head-copy">
+          <p className="pt-intro">{t('intro')}</p>
+          <p className="pt-local">{t('localNote')}</p>
+        </div>
       </header>
       <main className="pt-body">
         {view.kind === 'home' && (

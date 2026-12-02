@@ -85,6 +85,60 @@
   visibility: hidden;
 }
 
+html:lang(mn-Mong) .onb-card {
+  width: min(680px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  min-height: min(360px, calc(100dvh - 32px));
+  padding: clamp(20px, 4vw, 36px);
+  font-family: var(--mongolian-ui-font);
+}
+
+html:lang(mn-Mong) .onb-stage {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+html:lang(mn-Mong) .onb-slide {
+  min-width: 0;
+  padding: 4px 8px 4px 0;
+}
+
+html:lang(mn-Mong) .onb-slide:not(.active) {
+  display: none;
+}
+
+html:lang(mn-Mong) .onb-slide[data-step='welcome'] :is(.onb-subtitle, .onb-body) {
+  max-width: 52ch;
+  letter-spacing: normal;
+}
+
+html:lang(mn-Mong) .onb-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+html:lang(mn-Mong) .onb-dot {
+  width: 20px;
+  height: 24px;
+  background: transparent;
+}
+
+html:lang(mn-Mong) .onb-dot::after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--onb-border-strong);
+}
+
+html:lang(mn-Mong) .onb-dot.active::after {
+  background: var(--onb-btn-primary);
+}
+
 @keyframes onb-slide-in {
   from {
     opacity: 0;

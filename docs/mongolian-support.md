@@ -47,6 +47,14 @@ The 2026-11-27 inventory matched 3,785 of 8,010 Cyrillic messages, with 4,225 mi
 
 If an article is unavailable, the app shows the horizontal English article with a notice. The bundled HWP studio, draw.io and Univer UI packs lack a Cyrillic Mongolian edition. Their own menus and dialogs use English when the app starts in Cyrillic Mongolian. Univer also returns to its English pack when switching to Cyrillic from another language. Operating-system dialogs use the system's language.
 
+## Workspace refinement (2026-12-02)
+
+The first-run editor picker keeps its switches inside the dialog at narrower widths. Home puts file actions and recent documents closer together. Settings puts related controls beside their labels and keeps the editors, integration and About panels in bounded layouts. Account and AI model panels keep provider names and fallback explanations in horizontal rows beneath the vertical heading. Mongol bichig Help uses the bundled font in vertical columns ordered left to right. The mouse wheel advances columns. The search field, code blocks and English fallback articles use horizontal layout.
+
+The shared editor rails highlight the active tab, size dropdowns and quick actions within the rail, and keep zoom controls and status information across the bottom of the workspace. Docs places the writing-direction options and upright paragraph measurements within the Layout tab. HTML keeps its preview and source actions inside the left rail. PDF Tools displays its translated heading and Close action vertically beside its action cards.
+
+The strict Mongol bichig inventory matched 229 of 8,027 dictionary messages on 2026-12-02. The remaining 7,798 use English fallbacks. Native-speaker review is still needed for draft wording. The embedded HWP and diagram tools retain their own menus and localization.
+
 ## Compact controls (2026-11-25)
 
 Formatting glyphs such as B, I and U use horizontal physical controls, independently of the vertical script labels. Icon buttons have 28px square hit areas; primary tabs use a 40px width and 84px height at normal window widths. Editor rails total 192px (48px navigation plus 144px tools), reduced to 172px at viewport widths of 1100px or less. Collapsing leaves only the 48px or 44px navigation rail. The high-specificity expanded geometry no longer reserves a hidden panel's width.
