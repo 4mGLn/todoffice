@@ -19,6 +19,7 @@ test('explicit Mongol bichig section direction renders vertical-lr and saves exa
   writeFileSync(path, await mongolianDocxFixture())
   const launched = await launchShell({
     onboardingSeen: true,
+    settings: { aiFeatures: false },
     videoDir: 'mongolian-vertical',
     openFile: path,
   })
@@ -65,7 +66,15 @@ test('explicit Mongol bichig section direction renders vertical-lr and saves exa
     // Enter all shaping controls through Chromium's input path, then save.
     await paragraphs.last().click()
     await page.keyboard.press('End')
+    await page.keyboard.press('ControlOrMeta+u')
     await page.keyboard.insertText(` ${MONGOL_BICHIG_SAMPLE}`)
+    await page.locator('.ribbon-tab', { hasText: /^Layout$/ }).focus()
+    const underlined = page.locator('.ProseMirror u').filter({ hasText: MONGOL_BICHIG_SAMPLE })
+    await expect(underlined).toHaveCSS('text-decoration-line', 'underline')
+    await underlined
+      .locator('..')
+      .screenshot({ path: test.info().outputPath('vertical-underline.png') })
+    await expect(underlined).toHaveCSS('text-underline-position', 'right', { timeout: 2000 })
     const saved = await page.evaluate(async () => {
       const api = (window as unknown as { __aidocs: { save(): Promise<boolean> } }).__aidocs
       return api.save()
@@ -79,10 +88,20 @@ test('explicit Mongol bichig section direction renders vertical-lr and saves exa
       .join('\n')
     expect(text).toContain(MONGOL_BICHIG_SAMPLE)
     expect(text).toContain(MONGOLIAN_CYRILLIC_SAMPLE)
+    expect(
+      parsed.blocks
+        .flatMap((block) => block.runs ?? [])
+        .some((run) => run.underline && run.text.includes(MONGOL_BICHIG_SAMPLE)),
+    ).toBe(true)
     expect(text.match(/\u{11660}\u{1166c}/gu)).toHaveLength(2)
     expect(text.match(/ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ ᠭ\u180bᠠᠯ/g)).toHaveLength(2)
     await page.getByLabel('Text direction', { exact: true }).selectOption('lrTb')
     await expect(page.locator('.doc-vert-tbLrV')).toHaveCount(0)
+    await expect(underlined).toHaveCSS('writing-mode', 'horizontal-tb')
+    await expect(underlined).toHaveCSS('text-underline-position', 'auto')
+    await underlined
+      .locator('..')
+      .screenshot({ path: test.info().outputPath('horizontal-underline.png') })
   } finally {
     await closeAndSaveVideo(launched, 'mongolian-vertical')
     rmSync(dir, { recursive: true, force: true })

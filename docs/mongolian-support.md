@@ -17,6 +17,8 @@ Bare `mn` and `mn-MN` resolve to `mn-Cyrl`; `mn-CN` resolves to `mn-Mong`. Expli
 
 ## Interface and document direction
 
+In the Docs editing canvas, an underline appears on the right of a vertical Mongol bichig column and below horizontal text.
+
 The latest requested layout is a vertical interface, including navigation, menus, the ribbon and settings. Shared rules in `packages/ui/src/mongolian-ui.css` apply only to `mn-Mong`. The native window caption and shell tab strip keep their physical bounds because the shell positions editor views below that strip.
 
 Existing document direction is independent of interface changes: changing the interface does not rotate an opened file. New blank Docs drafts created while Mongol bichig is selected now start with `tbLrV` section layout (vertical text and columns from left to right). This default applies at creation time and is saved in DOCX. New Cyrillic and other-language drafts keep their horizontal default. Docs exposes an explicit writing-direction choice for Mongol bichig; its engine tests cover preservation of the direction and Mongolian shaping controls in DOCX. Support in Docs does not establish equivalent editing, shaping or export behavior in PPTX, XLSX, PDF, EPUB, HWP or the embedded diagram editor.

@@ -2845,6 +2845,10 @@ th.cell-rev-del {
 .doc-page:not(.measuring-columns) .doc-vert-tbLrV {
   writing-mode: vertical-lr;
 }
+/* Mongol bichig uses a right-side line for the underline in vertical text. */
+.editor-scroll .doc-page:not(.measuring-columns) .doc-vert-tbLrV {
+  text-underline-position: right;
+}
 .doc-page:not(.measuring-columns) .doc-vert-btLr {
   writing-mode: sideways-lr;
 }
