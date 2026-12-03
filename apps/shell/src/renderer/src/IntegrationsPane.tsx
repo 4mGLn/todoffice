@@ -215,12 +215,20 @@ export function IntegrationsPane({
       {mcpServers && <McpServersCard />}
 
       <section className="set-intg-hero">
-        <div className="set-intg-hero-title">{t('intgHeroTitle')}</div>
-        <div className="set-field-desc">{t('intgHeroDesc')}</div>
+        <div className="set-intg-overview">
+          <div className="set-intg-hero-title">{t('intgHeroTitle')}</div>
+          <div className="set-field-desc">{t('intgHeroDesc')}</div>
+        </div>
         <ol className="set-intg-hero-steps">
-          <li>{t('intgHeroStep1')}</li>
-          <li>{t('intgHeroStep2')}</li>
-          <li>{t('intgHeroStep3')}</li>
+          <li>
+            <span>{t('intgHeroStep1')}</span>
+          </li>
+          <li>
+            <span>{t('intgHeroStep2')}</span>
+          </li>
+          <li>
+            <span>{t('intgHeroStep3')}</span>
+          </li>
         </ol>
       </section>
 
@@ -230,10 +238,10 @@ export function IntegrationsPane({
           {t('intgCliPartTitle')}
           <span className="set-intg-version">{t('intgSkillVersion', { v: bundled })}</span>
         </h4>
-        <div className="set-field-desc set-intg-lead">{t('intgCliPartDesc')}</div>
+        <div className="set-field-desc set-intg-lead set-intg-prose">{t('intgCliPartDesc')}</div>
 
         <h5 className="set-intg-sub">{t('intgStep1Title')}</h5>
-        <div className="set-field-desc set-intg-lead">
+        <div className="set-field-desc set-intg-lead set-intg-prose">
           {t('intgStep1Desc')} {t('intgStep1Update')}
         </div>
         {cliTooOld && (

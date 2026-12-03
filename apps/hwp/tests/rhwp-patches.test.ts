@@ -759,6 +759,7 @@ describe('the studio source the build fetched', () => {
     'src/ui/symbols-dialog.ts',
     'src/ui/toolbar.ts',
     'src/command/registry.ts',
+    'src/i18n/index.ts',
     'src/i18n/locales/ko.ts',
     'src/i18n/locales/en.ts',
     'src/view/canvas-view.ts',

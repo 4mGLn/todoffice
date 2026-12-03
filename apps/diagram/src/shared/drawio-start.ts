@@ -6,7 +6,7 @@
 import type { Lang } from '@genoffice/i18n'
 import { DRAWIO_ORIGIN } from './bridge-protocol'
 
-/** draw.io's language code for each app language (Mongolian previews use an explicit English fallback). */
+/** Base vendor catalog. The bridge adds the Mongolian UI labels to English. */
 export function drawioLang(lang: Lang): string {
   // The bundled vendor editor has no Mongolian resource pack yet.
   if (lang === 'mn-Cyrl' || lang === 'mn-Mong') return 'en'
@@ -34,6 +34,9 @@ export function drawioStartUrl(options: { lang: Lang; dark: boolean }): string {
     ['browser', '0'],
     ['spin', '1'],
   ]
+  if (options.lang === 'mn-Mong' || options.lang === 'mn-Cyrl') {
+    params.push(['ieumLocale', options.lang])
+  }
   if (options.dark) params.push(['dark', '1'])
   return `${DRAWIO_ORIGIN}/index.html?${params.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`
 }

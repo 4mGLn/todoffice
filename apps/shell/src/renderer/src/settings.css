@@ -1657,12 +1657,106 @@ html:lang(mn-Mong)
   overflow: visible;
 }
 
-html:lang(mn-Mong) .set-dialog .set-pane[data-section='integrations'] .set-intg-hero-steps {
-  flex-wrap: wrap;
+html:lang(mn-Mong) .set-dialog .set-intg-hero {
+  container-type: inline-size;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
 }
 
-html:lang(mn-Mong) .set-dialog .set-pane[data-section='integrations'] .set-intg-hero-steps li {
-  min-width: min(220px, 100%);
+html:lang(mn-Mong) .set-dialog .set-intg-overview {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-intg-hero-title {
+  writing-mode: vertical-lr;
+  height: 136px;
+  margin: 0;
+  padding-inline-start: 4px;
+  padding-right: 8px;
+  border-right: 1px solid var(--border-strong);
+  color: var(--accent-dark);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+html:lang(mn-Mong) .set-dialog .set-intg-hero-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html:lang(mn-Mong) .set-dialog .set-intg-hero-steps li {
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+html:lang(mn-Mong) .set-dialog .set-intg-hero-steps li::before {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+html:lang(mn-Mong) .set-dialog .set-intg-hero-steps li > span {
+  writing-mode: vertical-lr;
+  height: 92px;
+  min-width: 0;
+  max-width: 100%;
+  padding-right: 4px;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+/* Explanations flow in columns. Commands, paths and provider controls keep
+   their existing horizontal layout. */
+html:lang(mn-Mong)
+  .set-dialog
+  :is(
+    .es-section > :is(.es-lead, .es-note),
+    .set-intg-overview > .set-field-desc,
+    .set-intg-prose
+  ) {
+  writing-mode: vertical-lr;
+  box-sizing: border-box;
+  width: 100%;
+  height: 136px;
+  margin-left: 0;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+html:lang(mn-Mong) .set-dialog .set-intg-prose {
+  height: 116px;
+}
+
+@container (max-width: 600px) {
+  html:lang(mn-Mong) .set-dialog .set-intg-overview > :is(.set-intg-hero-title, .set-field-desc) {
+    height: 172px;
+  }
+
+  html:lang(mn-Mong) .set-dialog .set-intg-hero-steps {
+    grid-template-columns: 1.25fr 1.1fr 1fr;
+  }
+
+  html:lang(mn-Mong) .set-dialog .set-intg-hero-steps li > span {
+    height: 124px;
+  }
+}
+
+@container (max-width: 360px) {
+  html:lang(mn-Mong) .set-dialog .set-intg-hero-steps {
+    grid-template-columns: 1fr;
+  }
+
+  html:lang(mn-Mong) .set-dialog .set-intg-hero-steps li > span {
+    height: 88px;
+  }
 }
 
 html:lang(mn-Mong) .set-dialog .set-pane[data-section='integrations'] .set-intg-row .set-field {

@@ -60,6 +60,9 @@ describe('resolveDrawioRequest', () => {
     expect(resolveDrawioRequest(root, 'drawio-app://editor/__ieum/bridge.js')).toEqual({
       kind: 'bridge',
     })
+    expect(
+      resolveDrawioRequest(root, 'drawio-app://editor/__ieum/NotoSansMongolian-Regular.ttf'),
+    ).toEqual({ kind: 'mongolian-font' })
     const token = 'a'.repeat(32)
     expect(resolveDrawioRequest(root, `drawio-app://editor/__ieum/print/${token}`)).toEqual({
       kind: 'print',

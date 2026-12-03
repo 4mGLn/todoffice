@@ -15,7 +15,41 @@ export const DRAFT_TRADITIONAL_MESSAGES: Readonly<Record<string, string>> = {
   Account: 'ᠳᠠᠩᠰᠠ',
   About: 'ᠲᠤᠬᠠᠢ',
   Integrations: 'ᠬᠣᠯᠪᠣᠭᠠᠰᠤ',
+  'Use GenOffice from your AI assistant': 'ᠡᠢ ᠠᠢ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠪᠠᠷ GenOffice ᠬᠡᠷᠡᠭᠯᠡᠬᠦ',
+  'Once connected, Claude Code, Codex, Cursor, Claude Desktop and similar assistants can create, convert, read and edit Word, Excel, PowerPoint, PDF and Markdown files for you. Everything runs on this computer; nothing is uploaded.':
+    'ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ Claude Code᠂ Codex᠂ Cursor᠂ Claude Desktop ᠵᠡᠷᠭᠡ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ Word᠂ Excel᠂ PowerPoint᠂ PDF᠂ Markdown ᠹᠠᠶᠢᠯ ᠦᠭᠦᠰᠬᠡᠵᠦ᠂ ᠬᠤᠪᠢᠷᠠᠭᠤᠯᠵᠤ᠂ ᠤᠩᠰᠢᠵᠤ᠂ ᠵᠠᠰᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠪᠦᠬᠦ ᠠᠵᠢᠯ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦᠲ᠋ᠧᠷ ᠲᠦ ᠶᠠᠪᠤᠭᠳᠠᠨ᠎ᠠ᠂ ᠭᠠᠳᠠᠭᠰᠢ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃',
+  'Pick a route: CLI if your assistant can run terminal commands, MCP if it cannot':
+    'ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠲᠧᠷᠮᠢᠨᠠᠯ ᠤᠨ ᠵᠠᠷᠯᠢᠭ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠪᠠᠯ CLI᠂ ᠦᠭᠡᠢ ᠪᠣᠯ MCP ᠶᠢ ᠰᠣᠩᠭᠣᠨ᠎ᠠ',
+  'Follow that section below; usually a single click':
+    'ᠳᠣᠣᠷᠠᠬᠢ ᠵᠢᠭᠠᠪᠤᠷ ᠢ ᠳᠠᠭᠠᠨ᠎ᠠ᠃ ᠶᠡᠷᠦᠳᠡᠭᠡᠨ ᠨᠢᠭᠡ ᠳᠠᠷᠤᠪᠠᠯ ᠪᠣᠯᠣᠨ᠎ᠠ',
+  'Start a new chat and just ask': 'ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠶ᠎ᠠ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠠᠰᠠᠭᠤᠨ᠎ᠠ',
+  'CLI · command line + skill': 'CLI · ᠵᠠᠷᠯᠢᠭ ᠤᠨ ᠮᠥᠷ ᠪᠠ ᠴᠢᠳᠠᠪᠤᠷᠢ',
+  'For assistants that can run terminal commands (Claude Code, Codex, Cursor and others). Once the skill is installed, the assistant calls the ieumoffice command line itself to create, convert, read and edit files.':
+    'ᠲᠧᠷᠮᠢᠨᠠᠯ ᠤᠨ ᠵᠠᠷᠯᠢᠭ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠳᠠᠭ Claude Code᠂ Codex᠂ Cursor ᠵᠡᠷᠭᠡ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠪᠠ᠃ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠶᠢ ᠰᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ieumoffice ᠵᠠᠷᠯᠢᠭ ᠢ ᠥᠪᠡᠷ ᠢᠶᠡᠨ ᠳᠠᠭᠤᠳᠠᠵᠤ ᠹᠠᠶᠢᠯ ᠦᠭᠦᠰᠬᠡᠵᠦ᠂ ᠬᠤᠪᠢᠷᠠᠭᠤᠯᠵᠤ᠂ ᠤᠩᠰᠢᠵᠤ᠂ ᠵᠠᠰᠠᠨ᠎ᠠ᠃',
+  'Install the skill into your assistant': 'ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠳᠤ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠰᠠᠭᠤᠯᠭᠠᠬᠤ',
+  'Only assistants found on this computer are listed. Install into the one you actually use; you do not need all of them.':
+    'ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦᠲ᠋ᠧᠷ ᠲᠦ ᠢᠯᠡᠷᠡᠭᠰᠡᠨ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠨᠠᠷ ᠢ ᠯᠠ ᠵᠢᠭᠰᠠᠭᠠᠪᠠ᠃ ᠥᠪᠡᠷ ᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠳᠤ ᠯᠠ ᠰᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ᠃',
+  'When a GenOffice update ships a newer skill, an Update button appears next to that assistant.':
+    'GenOffice ᠤᠨ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠳᠦ ᠰᠢᠨ᠎ᠡ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠪᠠᠶᠢᠪᠠᠯ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠶᠢᠨ ᠬᠠᠵᠠᠭᠤ ᠳᠤ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ ᠲᠣᠪᠴᠢ ᠭᠠᠷᠤᠨ᠎ᠠ᠃',
+  'skill {v}': 'ᠴᠢᠳᠠᠪᠤᠷᠢ {v}',
+  'Skill not installed': 'ᠴᠢᠳᠠᠪᠤᠷᠢ ᠰᠠᠭᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ',
+  'Skill {v} installed · ready in your next chat':
+    'ᠴᠢᠳᠠᠪᠤᠷᠢ {v} ᠰᠠᠭᠤᠪᠠ · ᠳᠠᠷᠠᠭ᠎ᠠ ᠶᠢᠨ ᠶᠠᠷᠢᠶ᠎ᠠ ᠳᠤ ᠪᠡᠯᠡᠨ',
+  'My assistant is not listed': 'ᠮᠢᠨᠦ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠳᠤ ᠦᠭᠡᠢ',
+  'Pick one of these three ways. They all install the same skill.':
+    'ᠡᠳᠡ ᠭᠤᠷᠪᠠᠨ ᠠᠷᠭ᠎ᠠ ᠠᠴᠠ ᠨᠢᠭᠡ ᠶᠢ ᠰᠣᠩᠭᠣᠨ᠎ᠠ᠃ ᠪᠦᠭᠦᠳᠡ ᠠᠳᠠᠯᠢ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠰᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ᠃',
+  'Try it': 'ᠲᠤᠷᠰᠢᠬᠤ',
+  'Open a new chat in your assistant and ask in plain words, for example:':
+    'ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠳᠤ ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠶ᠎ᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠳ ᠡᠩ ᠦᠨ ᠦᠭᠡ ᠪᠡᠷ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃ ᠵᠢᠱᠢᠶ᠎ᠡ ᠨᠢ:',
+  'Once installed, open a new chat in your assistant and ask in plain words, for example:':
+    'ᠰᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ᠳᠤ ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠶ᠎ᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠳ ᠡᠩ ᠦᠨ ᠦᠭᠡ ᠪᠡᠷ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃ ᠵᠢᠱᠢᠶ᠎ᠡ ᠨᠢ:',
+  'The assistant runs the ieumoffice command line itself; you never have to type it.':
+    'ᠲᠤᠰᠠᠯᠠᠭᠴᠢ ieumoffice ᠵᠠᠷᠯᠢᠭ ᠢ ᠥᠪᠡᠷ ᠢᠶᠡᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠲᠠ ᠵᠠᠷᠯᠢᠭ ᠪᠢᠴᠢᠬᠦ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ᠃',
   'Editors and AI': 'ᠡᠳᠢᠲ᠋ᠧᠷ ᠪᠠ ᠡᠢ ᠠᠢ',
+  'Editors you turn off leave the new-document lists, and opening one of their files asks whether to turn the editor on. Documents already open stay open.':
+    'ᠤᠨᠲᠠᠷᠠᠭᠠᠭᠰᠠᠨ ᠡᠳᠢᠲ᠋ᠧᠷ ᠰᠢᠨ᠎ᠡ ᠪᠠᠷᠢᠮᠲᠠ ᠶᠢᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠠᠴᠠ ᠭᠠᠷᠤᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ ᠦ ᠹᠠᠶᠢᠯ ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠳᠦ ᠡᠳᠢᠲ᠋ᠧᠷ ᠢ ᠠᠰᠠᠭᠠᠬᠤ ᠡᠰᠡᠬᠦ ᠶᠢ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠᠷᠢᠮᠲᠠ ᠬᠠᠭᠠᠭᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃',
+  'Turning AI off keeps your sign-ins, keys, skills and settings; turning it back on brings everything back. Terminal commands and MCP keep working while AI is off.':
+    'ᠡᠢ ᠠᠢ ᠶᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠪᠠᠯ ᠨᠡᠪᠲᠡᠷᠡᠯᠲᠡ᠂ ᠲᠦᠯᠬᠢᠭᠦᠷ᠂ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠪᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠳᠠᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠠᠪᠠᠯ ᠪᠦᠭᠦᠳᠡ ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠢ ᠠᠢ ᠤᠨᠲᠠᠷᠠᠭᠰᠠᠨ ᠴᠤ ᠲᠧᠷᠮᠢᠨᠠᠯ ᠤᠨ ᠵᠠᠷᠯᠢᠭ ᠪᠠ MCP ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃',
   Language: 'ᠬᠡᠯᠡ',
   Theme: 'ᠵᠠᠭᠪᠤᠷ',
   Light: 'ᠭᠡᠭᠡᠨ',
@@ -77,10 +111,18 @@ export const DRAFT_TRADITIONAL_MESSAGES: Readonly<Record<string, string>> = {
   Help: 'ᠲᠤᠰᠠᠯᠠᠮᠵᠢ',
   Edit: 'ᠵᠠᠰᠠᠬᠤ',
   Open: 'ᠨᠡᠭᠡᠭᠡᠬᠦ',
+  'Open…': 'ᠨᠡᠭᠡᠭᠡᠬᠦ…',
+  'Opening document…': 'ᠪᠠᠷᠢᠮᠲᠠ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠠᠶᠢᠨ᠎ᠠ…',
   Save: 'ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ',
   'Save As': 'ᠥᠭᠡᠷ᠎ᠡ ᠪᠡᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ',
   'Save As…': 'ᠥᠭᠡᠷ᠎ᠡ ᠪᠡᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…',
   Print: 'ᠬᠡᠪᠯᠡᠬᠦ',
+  'Print…': 'ᠬᠡᠪᠯᠡᠬᠦ…',
+  'Export as PDF…': 'PDF ᠪᠣᠯᠭᠠᠵᠤ ᠭᠠᠷᠭᠠᠬᠤ…',
+  'Export as PNG…': 'PNG ᠪᠣᠯᠭᠠᠵᠤ ᠭᠠᠷᠭᠠᠬᠤ…',
+  'Export as JPG…': 'JPG ᠪᠣᠯᠭᠠᠵᠤ ᠭᠠᠷᠭᠠᠬᠤ…',
+  'Document check': 'ᠪᠠᠷᠢᠮᠲᠠ ᠰᠢᠯᠭᠠᠬᠤ',
+  Memos: 'ᠲᠡᠮᠳᠡᠭᠯᠡᠯ',
   Export: 'ᠭᠠᠷᠭᠠᠬᠤ',
   Undo: 'ᠪᠤᠴᠠᠭᠠᠬᠤ',
   Redo: 'ᠳᠠᠬᠢᠨ ᠬᠢᠬᠦ',
@@ -330,6 +372,7 @@ export const DRAFT_TRADITIONAL_MESSAGES: Readonly<Record<string, string>> = {
   "While you use it for free, what you send may be used to improve that company's AI. Take care with documents that hold personal information.":
     'ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠶ᠎ᠡ ᠳᠦ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠠᠭᠤᠯᠭ᠎ᠠ ᠶᠢ ᠲᠡᠷᠡ ᠺᠣᠮᠫᠠᠨᠢ ᠡᠢ ᠠᠢ ᠪᠠᠨ ᠰᠠᠶᠢᠵᠢᠷᠠᠭᠤᠯᠬᠤ ᠳᠤ ᠠᠰᠢᠭᠯᠠᠵᠤ ᠮᠡᠳᠡᠨ᠎ᠡ᠃ ᠬᠤᠪᠢ ᠬᠦᠮᠦᠨ ᠦ ᠮᠡᠳᠡᠭᠡ ᠲᠡᠢ ᠪᠠᠷᠢᠮᠲᠠ ᠳᠤ ᠪᠣᠯᠭᠣᠮᠵᠢᠲᠠᠢ ᠪᠠᠶᠢᠭᠠᠷᠠᠢ᠃',
   'Before you use AI with your subscription': 'ᠵᠠᠬᠢᠶᠠᠯᠠᠭ᠎ᠠ ᠪᠠᠷ ᠡᠢ ᠠᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠴᠡ ᠡᠮᠦᠨ᠎ᠡ',
+  'AI decides': 'ᠡᠢ ᠠᠢ ᠰᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ',
   'Document content and your conversation are sent to Anthropic or OpenAI under your own account. Each request also carries the name, title and description of every skill set to “AI decides”; skills in use, and skill files the AI reads, go along with them.':
     'ᠪᠠᠷᠢᠮᠲᠠ ᠶᠢᠨ ᠠᠭᠤᠯᠭ᠎ᠠ ᠪᠠ ᠶᠠᠷᠢᠶ᠎ᠠ ᠶᠢ ᠲᠠᠨ ᠤ ᠳᠠᠩᠰᠠ ᠪᠠᠷ Anthropic ᠪᠤᠶᠤ OpenAI ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠰᠡᠯᠲᠡ ᠪᠦᠷᠢ “ᠡᠢ ᠠᠢ ᠰᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ” ᠭᠡᠵᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠪᠦᠷᠢ ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠂ ᠭᠠᠷᠴᠠᠭ᠂ ᠲᠠᠶᠢᠯᠪᠤᠷᠢ ᠶᠢ ᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠶᠢᠭ᠎ᠠ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠪᠠ ᠡᠢ ᠠᠢ ᠶᠢᠨ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠴᠢᠳᠠᠪᠤᠷᠢ ᠶᠢᠨ ᠹᠠᠶᠢᠯ ᠴᠤ ᠬᠠᠮᠲᠤ ᠢᠯᠡᠭᠡᠭᠳᠡᠨ᠎ᠡ᠃',
   'Whether that content is used to train AI is decided by your own account settings at that company.':

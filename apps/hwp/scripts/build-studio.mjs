@@ -253,6 +253,7 @@ async function buildStudio() {
         [CLIPBOARD_HTML_MODULE]: CLIPBOARD_HTML,
         [PC_FONTS_MODULE]: PC_FONTS,
         [NOTE_TEXT_MODULE]: NOTE_TEXT,
+        '@ieum/mongolian-ui': join(PLUGIN_DIR, 'mongolian-ui.mjs'),
       },
     },
     // upstream registers a service worker for its website build; this build

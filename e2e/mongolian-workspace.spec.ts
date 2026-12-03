@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type FrameLocator, type Page } from '@playwright/test'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { buildBook } from '../apps/epub/tests/helpers/book'
@@ -29,6 +29,33 @@ async function expectHorizontalFooter(page: Page, selector: string) {
   const box = await footer.boundingBox()
   expect(box!.height).toBeLessThanOrEqual(48)
   expect(box!.width).toBeGreaterThan(600)
+}
+
+async function expectFileMenuClickable(page: Page, name: string) {
+  await page.locator('.ribbon-tab-file').click()
+  const menu = page.locator('.file-menu')
+  await expect(menu).toBeVisible()
+  await expect(menu.locator('.file-menu-label').first()).toHaveCSS('writing-mode', 'vertical-lr')
+  await expect(menu.locator('.file-menu-key').first()).toHaveCSS('writing-mode', 'horizontal-tb')
+  const commands = await menu.locator('button:enabled').all()
+  expect(commands.length).toBeGreaterThan(1)
+  for (const command of commands) {
+    await expect(command).toBeInViewport({ ratio: 1 })
+    await command.click({ trial: true })
+  }
+  await capture(page, `${name}-file-menu`)
+  await page.keyboard.press('Escape')
+}
+
+async function expectEmbeddedMongolianFont(frame: FrameLocator) {
+  await expect
+    .poll(() =>
+      frame.locator('html').evaluate(async () => {
+        const faces = await document.fonts.load('14px TodOfficeMongolian', 'ᠹᠠᠶᠢᠯ')
+        return faces.some((face) => face.status === 'loaded')
+      }),
+    )
+    .toBe(true)
 }
 
 test('Mongol bichig first launch and editor choices are visible', async () => {
@@ -126,11 +153,20 @@ test('Mongol bichig keeps each editor workspace visible at a compact width', asy
         })
         const editor = await waitForPageWithUrl(app, `/${kind}/`)
         await expect(editor.locator(surface).first()).toBeVisible()
-        if (kind === 'hwp') await expect(editor.locator('.hwp-cover')).toHaveCount(0)
+        if (kind === 'hwp') {
+          await expect(editor.locator('.hwp-app')).toHaveAttribute('data-phase', 'ready')
+          const studio = editor.frameLocator('.hwp-editor-host iframe')
+          await expect(studio.locator('html')).toHaveAttribute('lang', 'mn-Mong')
+          await expect(studio.getByText('ᠹᠠᠶᠢᠯ', { exact: true }).first()).toBeVisible()
+          await expectEmbeddedMongolianFont(studio)
+        }
         if (kind === 'diagram') {
+          const diagram = editor.frameLocator('.dg-frame')
+          await expect(diagram.locator('.geDiagramContainer')).toBeVisible()
           await expect(
-            editor.frameLocator('.dg-frame').locator('.geDiagramContainer'),
+            diagram.locator('.geMenubar').getByText('ᠹᠠᠶᠢᠯ', { exact: true }),
           ).toBeVisible()
+          await expectEmbeddedMongolianFont(diagram)
           await expect(editor.locator('.dg-progress')).toHaveCount(0)
         }
         if (kind === 'mindmap') await expectHorizontalFooter(editor, '.mm-foot')
@@ -145,6 +181,23 @@ test('Mongol bichig keeps each editor workspace visible at a compact width', asy
             .toBeLessThanOrEqual(1)
         }
         await capture(editor, kind)
+        if (kind === 'docs' || kind === 'slides') await expectFileMenuClickable(editor, kind)
+        if (kind === 'html') {
+          await app.evaluate(({ BrowserWindow }) =>
+            BrowserWindow.getAllWindows()[0].setSize(760, 760),
+          )
+          const status = editor.locator('.status-bar')
+          await expect(status.locator('.zoom-value')).toBeInViewport({ ratio: 1 })
+          await status.locator('.zoom-btn').last().click()
+          await expect(status.locator('.zoom-value')).not.toHaveText('100%')
+          await expect
+            .poll(() => editor.evaluate(() => document.documentElement.scrollWidth - innerWidth))
+            .toBeLessThanOrEqual(1)
+          await capture(editor, 'html-760-status')
+          await app.evaluate(({ BrowserWindow }) =>
+            BrowserWindow.getAllWindows()[0].setSize(1000, 840),
+          )
+        }
       })
     }
 
@@ -155,6 +208,7 @@ test('Mongol bichig keeps each editor workspace visible at a compact width', asy
     await expect(epub.locator('.epub-main')).toBeVisible()
     await expectHorizontalFooter(epub, '.epub-status')
     await capture(epub, 'epub')
+    await expectFileMenuClickable(epub, 'epub')
   } finally {
     await closeAndSaveVideo(launched, run)
     await rm(launched.userDataDir, { recursive: true, force: true })

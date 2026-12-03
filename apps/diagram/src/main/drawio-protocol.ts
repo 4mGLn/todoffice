@@ -17,6 +17,7 @@ import type { CustomScheme } from 'electron'
 import { resolve, sep } from 'node:path'
 import {
   BRIDGE_PREFIX,
+  BRIDGE_MONGOLIAN_FONT_PATH,
   BRIDGE_SCRIPT_PATH,
   DRAWIO_HOST,
   DRAWIO_SCHEME,
@@ -119,6 +120,7 @@ export function contentTypeOf(path: string): string {
 export type DrawioTarget =
   | { kind: 'file'; path: string; relative: string }
   | { kind: 'bridge' }
+  | { kind: 'mongolian-font' }
   | { kind: 'print'; token: string }
   | { kind: 'refused'; status: 400 | 403 | 404 }
 
@@ -150,6 +152,7 @@ export function resolveDrawioRequest(root: string, requestUrl: string): DrawioTa
     return { kind: 'refused', status: 400 }
   }
   if (pathname === BRIDGE_SCRIPT_PATH) return { kind: 'bridge' }
+  if (pathname === BRIDGE_MONGOLIAN_FONT_PATH) return { kind: 'mongolian-font' }
   if (pathname.startsWith(`${BRIDGE_PREFIX}print/`)) {
     const token = pathname.slice(`${BRIDGE_PREFIX}print/`.length)
     return /^[0-9a-f]{32}$/.test(token)

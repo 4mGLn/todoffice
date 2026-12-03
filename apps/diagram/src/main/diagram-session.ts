@@ -9,11 +9,13 @@
  */
 import { createReadStream } from 'node:fs'
 import { readFile, stat } from 'node:fs/promises'
+import { join } from 'node:path'
 import { Readable } from 'node:stream'
-import { session } from 'electron'
+import { app, session } from 'electron'
 import type { Session } from 'electron'
 import { RENDERER_SCHEME, resolveRendererFile } from '@genoffice/electron-utils/renderer-scheme'
-import { DRAWIO_SCHEME } from '../shared/bridge-protocol'
+import { templateFontsDir } from '@genoffice/electron-utils/template-fonts-dir'
+import { DRAWIO_SCHEME, MONGOLIAN_FONT_FILE } from '../shared/bridge-protocol'
 import {
   PRINT_PAGE_CSP,
   contentTypeOf,
@@ -85,6 +87,14 @@ async function serveDrawio(request: Request, paths: DiagramSessionPaths): Promis
       return notFound(target.status)
     case 'bridge':
       return fileResponse(paths.bridgeFile, csp, request.method)
+    case 'mongolian-font': {
+      const directory = templateFontsDir({
+        isPackaged: app.isPackaged,
+        getAppPath: () => app.getAppPath(),
+        resourcesPath: process.resourcesPath,
+      })
+      return fileResponse(join(directory, MONGOLIAN_FONT_FILE), csp, request.method)
+    }
     case 'print': {
       const html = takePrintDocument(target.token)
       if (html === null) return notFound()

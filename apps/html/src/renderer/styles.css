@@ -618,6 +618,12 @@ html.genoffice-popover-open .ribbon-tabs {
   margin-left: auto;
 }
 
+.status-zoom {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
 .status-hint {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -656,6 +662,55 @@ html.genoffice-popover-open .ribbon-tabs {
 .zoom-value {
   min-width: 38px;
   text-align: right;
+}
+
+html:lang(mn-Mong) .status-bar {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 5px 10px;
+}
+
+html:lang(mn-Mong) .status-left {
+  flex: 1 1 10rem;
+  overflow: hidden;
+}
+
+html:lang(mn-Mong) .status-right {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
+  gap: 6px 10px;
+}
+
+html:lang(mn-Mong) .status-right :is(.status-item, .zoom-value) {
+  white-space: nowrap;
+}
+
+html:lang(mn-Mong) .status-zoom {
+  flex: none;
+  gap: 4px;
+  padding: 2px 5px 2px 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+}
+
+html:lang(mn-Mong) .status-zoom .zoom-btn {
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  padding: 0;
+}
+
+html:lang(mn-Mong) .status-zoom .zoom-slider {
+  width: clamp(46px, 8vw, 90px);
+  margin-inline: 2px;
+}
+
+html:lang(mn-Mong) .status-zoom .zoom-value {
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 .center-note {

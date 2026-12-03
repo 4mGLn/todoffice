@@ -45,6 +45,8 @@ describe('studio locale and url', () => {
   it('always asks for the embed profile, so the editor cannot swap the tab document', () => {
     expect(studioUrl('ko')).toBe('./studio/index.html?chrome=embed&lang=ko')
     expect(studioUrl('fr')).toBe('./studio/index.html?chrome=embed&lang=en')
+    expect(studioUrl('mn-Mong')).toBe('./studio/index.html?chrome=embed&lang=en&ieumLocale=mn-Mong')
+    expect(studioUrl('mn-Cyrl')).toBe('./studio/index.html?chrome=embed&lang=en&ieumLocale=mn-Cyrl')
   })
 
   it("carries the font detection's share of the open-file limit when the app has one", () => {

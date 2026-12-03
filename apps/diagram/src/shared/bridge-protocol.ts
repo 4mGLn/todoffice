@@ -28,6 +28,8 @@ export const DRAWIO_ORIGIN = `${DRAWIO_SCHEME}://${DRAWIO_HOST}`
 /** Where our own files sit under the draw.io origin; no draw.io file has this name. */
 export const BRIDGE_PREFIX = '/__ieum/'
 export const BRIDGE_SCRIPT_PATH = `${BRIDGE_PREFIX}bridge.js`
+export const MONGOLIAN_FONT_FILE = 'NotoSansMongolian-Regular.ttf'
+export const BRIDGE_MONGOLIAN_FONT_PATH = `${BRIDGE_PREFIX}${MONGOLIAN_FONT_FILE}`
 
 /** A message the event says came from `source` with `origin`. */
 export interface MessageLike {

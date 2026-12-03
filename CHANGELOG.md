@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Style Mongol bichig File menus with vertical command labels, horizontal shortcut keys and visible hover and focus states. Group HTML zoom controls and align the Settings integration steps in vertical cards.
+
+- Keep the Docs, Slides and EPUB File menus clickable in Mongol bichig and keep HTML zoom controls visible in narrow windows. Translate the main HWP and diagram controls in both Mongolian editions and the Settings integration overview in Mongol bichig.
+
 - Add a contributor skill to compare Mongol bichig and Mongolian Cyrillic translation gaps and verify both editions when changing UI text or in-app help.
 
 - Draw underlines on the right of Mongol bichig text in the vertical Docs editor.

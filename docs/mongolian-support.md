@@ -49,7 +49,7 @@ The `first-steps` topic added on 2026-11-28 guides readers through six tasks wit
 
 The 2026-11-27 inventory matched 3,785 of 8,010 Cyrillic messages, with 4,225 missing and no invalid placeholders or shortcuts. It matched 226 of 8,026 traditional-script messages. The Cyrillic completeness check is available locally. A passing coverage gate in CI requires the remaining translations.
 
-If an article is unavailable, the app shows the horizontal English article with a notice. The bundled HWP studio, draw.io and Univer UI packs lack a Cyrillic Mongolian edition. Their own menus and dialogs use English when the app starts in Cyrillic Mongolian. Univer also returns to its English pack when switching to Cyrillic from another language. Operating-system dialogs use the system's language.
+If an article is unavailable, the app shows the horizontal English article with a notice. TodOffice supplies draft labels for the primary menus and tools in the embedded HWP and diagram editors in both Mongolian editions. The embedded editors retain their existing layout, and controls outside the draft catalogs can show English. Univer returns to its English pack when switching to Cyrillic from another language. Operating-system dialogs use the system's language.
 
 ## Workspace refinement (2026-12-02)
 
@@ -59,7 +59,7 @@ The first-run editor picker keeps its switches inside the dialog at narrower wid
 
 The shared editor rails highlight the active tab, size dropdowns and quick actions within the rail, and keep zoom controls and status information across the bottom of the workspace. Docs places the writing-direction options and upright paragraph measurements within the Layout tab. HTML keeps its preview and source actions inside the left rail. PDF Tools displays its translated heading and Close action vertically beside its action cards.
 
-The strict Mongol bichig inventory matched 229 of 8,027 dictionary messages on 2026-12-02. The remaining 7,798 use English fallbacks. Native-speaker review is still needed for draft wording. The embedded HWP and diagram tools retain their own menus and localization.
+The Docs, Slides and EPUB File menus open beside the vertical tab rail. Commands use aligned vertical labels with horizontal shortcut keys. In narrow HTML windows the status bar wraps while keeping the zoom controls together. The Settings integration overview and editor-choice explanations have Mongol bichig drafts. The overview places its title, body and steps in vertical columns. Run the strict inventory for the current dictionary counts. Native-speaker review is still needed for draft wording.
 
 ## Compact controls (2026-11-25)
 

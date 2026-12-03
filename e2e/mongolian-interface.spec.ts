@@ -116,6 +116,26 @@ test('Mongol bichig settings are vertical and locale switching preserves documen
         .locator('.set-pane')
         .evaluate((pane) => pane.scrollWidth - pane.clientWidth)
       expect(overflow).toBe(0)
+      if ((await dialog.locator('.set-pane').getAttribute('data-section')) === 'integrations') {
+        const overview = dialog.locator('.set-intg-overview > .set-field-desc')
+        await expect(overview).toHaveText(/^\p{Script=Mongolian}/u)
+        await expect(overview).toHaveCSS('writing-mode', 'vertical-lr')
+        await launched.app.evaluate(({ BrowserWindow }) =>
+          BrowserWindow.getAllWindows()[0].setSize(760, 900),
+        )
+        await expect.poll(() => home.evaluate(() => innerWidth)).toBe(760)
+        const steps = dialog.locator('.set-intg-hero-steps li > span')
+        await expect(steps).toHaveCount(3)
+        for (const step of await steps.all()) {
+          await expect(step).toHaveCSS('writing-mode', 'vertical-lr')
+          const overflow = await step.evaluate((node) => node.scrollWidth - node.clientWidth)
+          expect(overflow).toBeLessThanOrEqual(1)
+        }
+        await launched.app.evaluate(({ BrowserWindow }) =>
+          BrowserWindow.getAllWindows()[0].setSize(1360, 900),
+        )
+        await expect.poll(() => home.evaluate(() => innerWidth)).toBe(1360)
+      }
       await home.screenshot({ path: test.info().outputPath(`mongolian-settings-tab-${index}.png`) })
     }
     await tabsWithoutAi[0].click()
