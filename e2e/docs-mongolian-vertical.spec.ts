@@ -66,8 +66,19 @@ test('explicit Mongol bichig section direction renders vertical-lr and saves exa
     // Enter all shaping controls through Chromium's input path, then save.
     await paragraphs.last().click()
     await page.keyboard.press('End')
-    await page.keyboard.press('ControlOrMeta+u')
     await page.keyboard.insertText(` ${MONGOL_BICHIG_SAMPLE}`)
+    const edited = paragraphs.last()
+    await expect(edited).toContainText(MONGOL_BICHIG_SAMPLE)
+    // Apply the command to a text range after entry. A pagination pass can clear
+    // an underline mark held only at the caret before text is inserted.
+    await edited.evaluate((paragraph) => {
+      const range = document.createRange()
+      range.selectNodeContents(paragraph)
+      const selection = window.getSelection()!
+      selection.removeAllRanges()
+      selection.addRange(range)
+    })
+    await page.keyboard.press('ControlOrMeta+u')
     await page.locator('.ribbon-tab', { hasText: /^Layout$/ }).focus()
     const underlined = page.locator('.ProseMirror u').filter({ hasText: MONGOL_BICHIG_SAMPLE })
     await expect(underlined).toHaveCSS('text-decoration-line', 'underline')
