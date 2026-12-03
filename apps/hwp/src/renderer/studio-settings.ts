@@ -36,7 +36,7 @@ export function seededStudioSettings(stored: string | null, theme: UiTheme): str
   })
 }
 
-/** The studio ships Korean and English; every other UI language gets English. */
+/** The studio's base catalogs are Korean and English. */
 export function studioLocale(lang: Lang): 'ko' | 'en' {
   return lang === 'ko' ? 'ko' : 'en'
 }
@@ -55,5 +55,6 @@ export function studioUrl(lang: Lang, fontReads: number | null = null): string {
     fontReads !== null && Number.isInteger(fontReads) && fontReads > 0
       ? `&fontReads=${fontReads}`
       : ''
-  return `./studio/index.html?chrome=embed&lang=${studioLocale(lang)}${reads}`
+  const overlay = lang === 'mn-Mong' || lang === 'mn-Cyrl' ? `&ieumLocale=${lang}` : ''
+  return `./studio/index.html?chrome=embed&lang=${studioLocale(lang)}${overlay}${reads}`
 }

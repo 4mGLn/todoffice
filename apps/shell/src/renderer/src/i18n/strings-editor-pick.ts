@@ -1,4 +1,10 @@
-import { createI18n, defineStrings, type Lang, type Params } from '@genoffice/i18n'
+import {
+  createI18n,
+  defineStrings,
+  mongolianMessage,
+  type Lang,
+  type Params,
+} from '@genoffice/i18n'
 import type { EditorItemId } from '../../../shared/editor-choice'
 import { zh } from './editor-pick/zh'
 import { en } from './editor-pick/en'
@@ -76,7 +82,15 @@ export const EDITOR_ITEM_NAME_KEYS: Readonly<Record<EditorItemId, EditorPickStri
   epub: 'itemEpub',
 }
 
+const MONGOL_EDITOR_NAMES: Partial<Record<EditorItemId, string>> = {
+  docs: 'Docs',
+  sheets: 'Sheets',
+  slides: 'Slides',
+}
+
 /** an item's name as the picker and Settings show it */
 export function editorItemName(lang: Lang, item: EditorItemId): string {
+  const mongolName = MONGOL_EDITOR_NAMES[item]
+  if (lang === 'mn-Mong' && mongolName) return mongolianMessage(lang, mongolName).text
   return editorPickText(lang, EDITOR_ITEM_NAME_KEYS[item])
 }

@@ -1816,6 +1816,7 @@ export function Ribbon({
                 e.stopPropagation()
                 closeSiblingPanels(e, closePanels, 'file')
               }}
+              aria-expanded={fileOpen}
               onClick={() => setFileOpen((v) => !v)}
             >
               {t('ribbonTabFile')}
@@ -1828,7 +1829,8 @@ export function Ribbon({
                     onOpen()
                   }}
                 >
-                  {t('ribbonFileOpen')} <span className="file-menu-key">Ctrl+O</span>
+                  <span className="file-menu-label">{t('ribbonFileOpen')}</span>{' '}
+                  <span className="file-menu-key">Ctrl+O</span>
                 </button>
                 <button
                   disabled={!hasDoc}
@@ -1837,7 +1839,8 @@ export function Ribbon({
                     onSave()
                   }}
                 >
-                  {t('ribbonFileSave')} <span className="file-menu-key">Ctrl+S</span>
+                  <span className="file-menu-label">{t('ribbonFileSave')}</span>{' '}
+                  <span className="file-menu-key">Ctrl+S</span>
                 </button>
                 <button
                   disabled={!hasDoc}
@@ -1846,7 +1849,8 @@ export function Ribbon({
                     onSaveAs()
                   }}
                 >
-                  {t('ribbonFileSaveAs')} <span className="file-menu-key">Ctrl+Shift+S</span>
+                  <span className="file-menu-label">{t('ribbonFileSaveAs')}</span>{' '}
+                  <span className="file-menu-key">Ctrl+Shift+S</span>
                 </button>
                 <button
                   disabled={!hasDoc}
@@ -1855,7 +1859,7 @@ export function Ribbon({
                     onExportPdf()
                   }}
                 >
-                  {t('ribbonFileExportPdf')}
+                  <span className="file-menu-label">{t('ribbonFileExportPdf')}</span>
                 </button>
                 <button
                   disabled={!hasDoc}
@@ -1864,7 +1868,8 @@ export function Ribbon({
                     onPrint()
                   }}
                 >
-                  {t('ribbonFilePrint')} <span className="file-menu-key">Ctrl+P</span>
+                  <span className="file-menu-label">{t('ribbonFilePrint')}</span>{' '}
+                  <span className="file-menu-key">Ctrl+P</span>
                 </button>
                 <button
                   disabled={!hasDoc}
@@ -1873,7 +1878,7 @@ export function Ribbon({
                     onExportImages()
                   }}
                 >
-                  {t('ribbonFileExportImages')}
+                  <span className="file-menu-label">{t('ribbonFileExportImages')}</span>
                 </button>
                 <button
                   disabled={!hasDoc}
@@ -1882,7 +1887,7 @@ export function Ribbon({
                     onExportImagesJpg()
                   }}
                 >
-                  {t('ribbonFileExportImagesJpg')}
+                  <span className="file-menu-label">{t('ribbonFileExportImagesJpg')}</span>
                 </button>
               </div>
             )}

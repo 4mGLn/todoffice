@@ -2092,6 +2092,7 @@ function RibbonInner({
           <div className="file-tab-wrap">
             <button
               className={`ribbon-tab ribbon-tab-file ${dropdown === 'file' ? 'open' : ''}`}
+              aria-expanded={dropdown === 'file'}
               onClick={() => setDropdown((v) => (v === 'file' ? null : 'file'))}
             >
               {t('ribbonTabFile')}
@@ -2104,7 +2105,8 @@ function RibbonInner({
                     onOpen()
                   }}
                 >
-                  {t('ribbonOpen')} <span className="file-menu-key">Ctrl+O</span>
+                  <span className="file-menu-label">{t('ribbonOpen')}</span>{' '}
+                  <span className="file-menu-key">Ctrl+O</span>
                 </button>
                 <button
                   disabled={!hasDoc}
@@ -2113,7 +2115,8 @@ function RibbonInner({
                     onSave()
                   }}
                 >
-                  {t('ribbonSave')} <span className="file-menu-key">Ctrl+S</span>
+                  <span className="file-menu-label">{t('ribbonSave')}</span>{' '}
+                  <span className="file-menu-key">Ctrl+S</span>
                 </button>
                 <button
                   disabled={!hasDoc}
@@ -2122,7 +2125,8 @@ function RibbonInner({
                     onSaveAs()
                   }}
                 >
-                  {t('ribbonSaveAs')} <span className="file-menu-key">Ctrl+Shift+S</span>
+                  <span className="file-menu-label">{t('ribbonSaveAs')}</span>{' '}
+                  <span className="file-menu-key">Ctrl+Shift+S</span>
                 </button>
               </div>
             )}

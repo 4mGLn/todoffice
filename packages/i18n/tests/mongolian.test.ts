@@ -18,6 +18,33 @@ import {
 } from '../src/index'
 
 describe('Mongolian script identity', () => {
+  it('distinguishes a generic acknowledgment from a yes response and an explicit action', () => {
+    const actions = {
+      OK: 'За',
+      Yes: 'Тийм',
+      No: 'Үгүй',
+      Cancel: 'Цуцлах',
+      Confirm: 'Баталгаажуулах',
+      Accept: 'Зөвшөөрөх',
+      Agree: 'Санал нийлэх',
+      Continue: 'Үргэлжлүүлэх',
+      Proceed: 'Үргэлжлүүлэх',
+      'Got it': 'Ойлголоо',
+      Done: 'Дууссан',
+      Apply: 'Хэрэгжүүлэх',
+      Save: 'Хадгалах',
+      Submit: 'Илгээх',
+      Dismiss: 'Хаах',
+    }
+    for (const [english, cyrillic] of Object.entries(actions)) {
+      expect(mongolianMessage('mn-Cyrl', english).text).toBe(cyrillic)
+      expect(mongolianMessage('mn-Mong', english).text).toMatch(/\p{Script=Mongolian}/u)
+    }
+    const traditionalAcknowledgments = ['OK', 'Yes', 'Confirm', 'Accept', 'Got it'].map(
+      (english) => mongolianMessage('mn-Mong', english).text,
+    )
+    expect(new Set(traditionalAcknowledgments).size).toBe(traditionalAcknowledgments.length)
+  })
   it.each([
     ['mn', 'mn-Cyrl'],
     ['mn-MN', 'mn-Cyrl'],
@@ -75,6 +102,12 @@ describe('Mongolian preview dictionaries', () => {
     expect(mongolianMessage('mn-Mong', 'AI PDF').text).toBe('ᠫᠢ ᠳᠢ ᠡᠹ')
     expect(mongolianMessage('mn-Mong', 'Styles').text).toBe('ᠰᠲᠠᠶᠢᠯ')
     expect(mongolianMessage('mn-Mong', 'AI Markdown').text).toBe('ᠮᠠᠷᠺᠳᠠᠤᠨ')
+    expect(mongolianMessage('mn-Mong', 'Quick start').text).toBe('ᠲᠦᠷᠭᠡᠨ ᠡᠬᠢᠯᠡᠯ')
+    expect(mongolianMessageReview('mn-Mong', 'Quick start')).toBe('draft')
+    expect(mongolianMessage('mn-Mong', 'Mind map')).toEqual(mongolianMessage('mn-Mong', 'Mind Map'))
+    expect(mongolianMessage('mn-Mong', 'Auto save')).toEqual(
+      mongolianMessage('mn-Mong', 'Auto Save'),
+    )
     expect(getMongolianTranslationCoverage().draftReview).toBe('native-review-required')
   })
   it('uses independent real strings, rather than an English or Cyrillic alias', () => {

@@ -15,6 +15,8 @@ import { groupTitle, topicTitle } from './help-titles'
 // travels with the lazy chunk: this screen's styles are only wanted on this tab
 import './help.css'
 
+const MONGOLIAN_SCRIPT = /\p{Script=Mongolian}/u
+
 /**
  * The in-app manual (issue #1520): sidebar topic list with full-text search
  * over a markdown body per topic. Rendered by the shell renderer when the
@@ -54,6 +56,8 @@ export function HelpScreen(): React.ReactElement {
   const active = HELP_TOPICS.find((t) => t.id === activeId) ?? null
   const englishFallback = active !== null && lang !== 'en' && !helpHasBody(active.id, lang)
   const articleLang = englishFallback ? 'en' : lang
+  const verticalArticle = articleLang === 'mn-Mong'
+  const tocTitle = t('helpOnThisPage')
   // Metadata changes synchronously, but a new body chunk arrives later. Never
   // display a previous locale or topic under the current article's metadata.
   const raw = loaded?.topicId === activeId && loaded.requestedLang === lang ? loaded.text : null
@@ -111,8 +115,31 @@ export function HelpScreen(): React.ReactElement {
 
   // reset scroll when the topic changes
   useEffect(() => {
-    mainRef.current?.scrollTo({ top: 0 })
-  }, [activeId])
+    mainRef.current?.scrollTo({ left: 0, top: 0 })
+  }, [activeId, articleLang])
+
+  useEffect(() => {
+    const scroller = mainRef.current
+    if (!verticalArticle || !scroller) return
+
+    const onWheel = (event: WheelEvent) => {
+      // A conventional mouse wheel has no horizontal axis. Keep trackpad
+      // gestures, zoom, and Shift+wheel on their native paths.
+      if (event.deltaX || !event.deltaY || event.ctrlKey || event.shiftKey) return
+      const unit =
+        event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+          ? scroller.clientWidth
+          : event.deltaMode === WheelEvent.DOM_DELTA_LINE
+            ? 16
+            : 1
+      const before = scroller.scrollLeft
+      scroller.scrollLeft += event.deltaY * unit
+      if (scroller.scrollLeft !== before) event.preventDefault()
+    }
+
+    scroller.addEventListener('wheel', onWheel, { passive: false })
+    return () => scroller.removeEventListener('wheel', onWheel)
+  }, [verticalArticle])
 
   const gotoTopic = (id: string) => {
     if (HELP_TOPICS.some((t) => t.id === id)) setActiveId(id)
@@ -177,22 +204,31 @@ export function HelpScreen(): React.ReactElement {
             return (
               <div key={g.id} className="help-group">
                 <div className="help-group-title">{groupTitle(g.id, lang)}</div>
-                {topics.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`help-topic${t.id === activeId ? ' active' : ''}`}
-                    onClick={() => setActiveId(t.id)}
-                  >
-                    {topicTitle(t.id, lang)}
-                  </button>
-                ))}
+                <div className="help-group-topics">
+                  {topics.map((t) => {
+                    const title = topicTitle(t.id, lang)
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        className={`help-topic${t.id === activeId ? ' active' : ''}`}
+                        aria-current={t.id === activeId ? 'page' : undefined}
+                        lang={
+                          lang === 'mn-Mong' && !MONGOLIAN_SCRIPT.test(title) ? 'en' : undefined
+                        }
+                        onClick={() => setActiveId(t.id)}
+                      >
+                        {title}
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             )
           })}
         </nav>
       </aside>
-      <main className="help-main" ref={mainRef}>
+      <main className="help-main" ref={mainRef} tabIndex={verticalArticle ? 0 : undefined}>
         {englishFallback && (
           <p
             className="help-language-fallback"
@@ -220,8 +256,13 @@ export function HelpScreen(): React.ReactElement {
           >
             <h1>{topicTitle(active.id, articleLang)}</h1>
             {toc.length > 1 && (
-              <nav className="help-toc" aria-label={t('helpOnThisPage')}>
-                <div className="help-toc-title">{t('helpOnThisPage')}</div>
+              <nav className="help-toc" aria-label={tocTitle}>
+                <div
+                  className="help-toc-title"
+                  lang={verticalArticle && !MONGOLIAN_SCRIPT.test(tocTitle) ? 'en' : undefined}
+                >
+                  {tocTitle}
+                </div>
                 {toc.map((h, i) => (
                   <button
                     key={i}

@@ -26,6 +26,7 @@
  * that origin only.
  */
 import {
+  BRIDGE_MONGOLIAN_FONT_PATH,
   DRAWIO_MENU_ACTIONS,
   isFromHost,
   parseBridgeMessage,
@@ -42,6 +43,7 @@ import { liveDiagram, readPageXmls, type DrawioUi } from './drawio-adapter'
 import { clickedLinkUrl, createLinkGate, isInPageHref } from './link-clicks'
 import { guardAutoRouting } from './libavoid-guard'
 import { convertMermaid } from './mermaid'
+import { drawioMongolianResources } from './mongolian-resources'
 import { isAppShortcut, isHelpKey } from './shortcuts'
 import { importVisio } from './visio'
 
@@ -78,6 +80,9 @@ function handOverLink(url: string): void {
 // draw.io's PreConfig.js assigns `window.DRAWIO_CONFIG = null`; the property
 // keeps ours (an assignment to a getter-only property is ignored outside strict mode)
 const config = JSON.parse(JSON.stringify(DRAWIO_CONFIG)) as Record<string, unknown>
+const locale = new URLSearchParams(location.search).get('ieumLocale')
+const localizedResources = drawioMongolianResources(locale)
+if (localizedResources) config.resources = localizedResources
 Object.defineProperty(w, 'DRAWIO_CONFIG', {
   configurable: false,
   enumerable: true,
@@ -91,10 +96,29 @@ guardAutoRouting(w, () => typeof w.AvoidRouting !== 'undefined')
 
 const hideStyle = document.createElement('style')
 hideStyle.textContent = HIDE_CSS
+if (locale === 'mn-Mong') {
+  // Request the shared bundled font within the frame's own offline origin.
+  hideStyle.textContent += `
+    @font-face {
+      font-family: TodOfficeMongolian;
+      src: url('${BRIDGE_MONGOLIAN_FONT_PATH}') format('truetype');
+      unicode-range: U+1800-18AF, U+202F;
+      font-display: swap;
+    }
+    .geMenubar, .geSidebar, .geToolbarContainer, .geTabContainer, .geFormatContainer,
+    .geDialog, .mxPopupMenu, .geHint, .geTooltip, button, input {
+      font-family: TodOfficeMongolian, Arial, sans-serif;
+    }
+  `
+}
 ;(document.head ?? document.documentElement).appendChild(hideStyle)
 
 /** draw.io's globals that change what it reaches for, set once its code is there. */
 function patchDrawio(): void {
+  if (localizedResources) {
+    // Install before the first UI is built, including when embed mode defers configuration.
+    Object.assign(mxResources.resources, localizedResources)
+  }
   try {
     Editor.enableServiceWorker = false
     Editor.enableWebFonts = false
@@ -198,6 +222,7 @@ function currentPageId(): string | null {
 }
 
 function attach(made: DrawioUi): void {
+  if (localizedResources && locale) document.documentElement.lang = locale
   ui = made
   for (const name of HIDDEN_ACTIONS) {
     const action = ui.actions.get(name)

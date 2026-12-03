@@ -1932,7 +1932,10 @@ export function SettingsModal({
               </button>
             ))}
           </nav>
-          <div className="set-pane">
+          <div
+            className={`set-pane${section === 'general' || section === 'about' ? ' set-pane-cards' : ''}`}
+            data-section={section}
+          >
             {/* one live view of the two subscription connections for the whole
                 dialog, only once AI is known to be on: AI off starts no subscription check */}
             {choice?.aiFeatures && (
@@ -1992,6 +1995,16 @@ export function SettingsModal({
                 <div className="set-field">
                   <div className="set-field-text">
                     <label className="set-field-label">{t('language')}</label>
+                    {lang === 'mn-Mong' && (
+                      <p
+                        role="status"
+                        data-mongolian-preview=""
+                        className="set-field-desc"
+                        title="Mongolian interface preview. Translations require native review; missing text uses English fallback."
+                      >
+                        {mongolianMessage(lang, 'Mongolian interface preview').text}
+                      </p>
+                    )}
                   </div>
                   <Dropdown
                     className="set-dd"
@@ -2007,21 +2020,15 @@ export function SettingsModal({
                     onPick={setLang}
                   />
                 </div>
-                {(lang === 'mn-Cyrl' || lang === 'mn-Mong') && (
+                {lang === 'mn-Cyrl' && (
                   <p
                     role="status"
                     data-mongolian-preview=""
                     lang={lang}
                     className="set-field-hint"
-                    title={
-                      lang === 'mn-Cyrl'
-                        ? 'Монгол орчуулгын туршилтын хувилбар'
-                        : 'Mongolian interface preview. Translations require native review; missing text uses English fallback.'
-                    }
+                    title="Монгол орчуулгын туршилтын хувилбар"
                   >
-                    {lang === 'mn-Mong'
-                      ? mongolianMessage(lang, 'Mongolian interface preview').text
-                      : 'Монгол орчуулгыг хянаж байна. Зарим хэсэг англиар харагдаж болно.'}
+                    Монгол орчуулгыг хянаж байна. Зарим хэсэг англиар харагдаж болно.
                   </p>
                 )}
                 <div className="set-field">
@@ -2199,7 +2206,7 @@ export function SettingsModal({
                     </div>
                   </div>
                   <Dropdown
-                    className="set-dd"
+                    className="set-dd set-dd-literal"
                     value={hwpFormat}
                     ariaLabel={t('setHwpSaveFormat')}
                     options={[

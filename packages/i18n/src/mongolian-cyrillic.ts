@@ -1,5 +1,11 @@
 // Mongolian Cyrillic interface translations, pending native-speaker review.
 export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
+  OK: 'За',
+  Accept: 'Зөвшөөрөх',
+  Agree: 'Санал нийлэх',
+  Proceed: 'Үргэлжлүүлэх',
+  'Got it': 'Ойлголоо',
+  Submit: 'Илгээх',
   ' (# stands for the automatic page number)': ' (# автомат хуудасны дугаарыг заана)',
   ' ({count} protected block(s) skipped)': ' ({count} хамгаалагдсан блок(ууд) таслагдсан)',
   ' ({n} pages)': ' ({n} хуудас)',
@@ -306,7 +312,7 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
     'Хариултад эх файлын нэр гарна. Нэр дээр дарж файлыг нээнэ',
   'Any assistant that reads SKILL.md folders': 'SKILL.md агуулсан хавтас уншдаг туслах',
   'Applied to the current selection.': 'Одоогийн сонголтонд хэрэглүүлнэ.',
-  Apply: 'Хэрэглэх',
+  Apply: 'Хэрэгжүүлэх',
   'Apply To All': 'Бүгдэд нь өргөдөл гаргах',
   'Apply or clear pending redactions before changing page structure.':
     'Хуудасны бүтэц өөрчлөгдөхөөс өмнө хүлээж байгаа засваруудыг хэрэгжүүлэх эсвэл арилгах.',
@@ -991,8 +997,10 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
   Docs: 'Баримт бичиг',
   Document: 'Баримт бичиг',
   'Document Settings': 'Баримтын тохиргоо',
+  'Document check': 'Баримт шалгах',
   'Document content and your conversation are sent to Anthropic or OpenAI under your own account. Each request also carries the name, title and description of every skill set to “AI decides”; skills in use, and skill files the AI reads, go along with them.':
-    'Хуулийн агуулга болон таны яриа нь өөрийн дансаар Anthropic эсвэл OpenAI руу илгээгдэнэ. Бүх хүсэлтүүд нь "AI decides"-д бүхий л чадварын нэр, нэр томъёо, тодорхойлолтыг агуулдаг; ашиглагдаж буй чадварууд болон AI уншиж байгаа чадварын файлууд нь тэдний хамт явдаг.',
+    'Баримтын агуулга болон таны яриаг өөрийн бүртгэлээр Anthropic эсвэл OpenAI руу илгээнэ. Хүсэлт бүрд «AI өөрөө шийднэ» гэж тохируулсан ур чадвар бүрийн нэр, гарчиг, тайлбар орно. Ашиглаж буй ур чадвар болон AI-ийн уншсан ур чадварын файлууд мөн хамт илгээгдэнэ.',
+  'AI decides': 'AI өөрөө шийднэ',
   'Document is using too many resources': 'Хуулийн баримт хэт их эх үүсвэр ашиглаж байна',
   'Document page theme': 'Баримтын хуудасны загвар',
   'Document protection': 'Баримтын хамгаалалт',
@@ -1091,6 +1099,8 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
   'Editor font': 'Редактор фонт',
   Editors: 'Редакторууд',
   'Editors and AI': 'Хуудасны редакторууд болон AI',
+  'Editors you turn off leave the new-document lists, and opening one of their files asks whether to turn the editor on. Documents already open stay open.':
+    'Унтраасан редактор шинэ баримт үүсгэх жагсаалтаас хасагдана. Тухайн төрлийн файл нээхэд редакторыг асаах эсэхийг асууна. Нээлттэй баримтууд хэвээр үлдэнэ.',
   'Elbow Connector': 'Өнцөгт холбогч',
   'Element path': 'Элементийн зам',
   Ellipse: 'Эллипс',
@@ -1424,7 +1434,7 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
   German: 'Герман',
   'Get a key': 'Түлхүүр авах',
   'Get started': 'Эхлэх',
-  'Getting started': 'Эхлэх',
+  'Getting started': 'Ашиглаж эхлэх',
   'GitHub address': 'GitHub хаяг',
   'GitHub read token (optional)': 'GitHub унших токен (сонголтоор)',
   'Give an instruction or just ask a question;': 'Зааварчилгаа өгөх эсвэл асуулт асуух;',
@@ -1897,6 +1907,7 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
   'Median of the given numbers.': 'Өгөгдсөн тооны медиан.',
   Medium: 'Дунд',
   'Memory (memory.md)': 'Мэдрэмж (memory.md)',
+  Memos: 'Тэмдэглэл',
   Menu: 'Цэс',
   Merge: 'Нэгтгэх',
   'Merge Cells': 'Нүднүүдийг нэгтгэх',
@@ -2293,6 +2304,7 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
   'Opened the ODS as an xlsx copy. Saving writes an xlsx file.':
     'ODS- ийг xlsx хуулбар болгон нээсэн. Хуваах нь xlsx файл бичих болно.',
   'Opened {name}': '{name} нээгдсэн',
+  'Opening document…': 'Баримт нээж байна…',
   'Opening the diagram editor…': 'Диаграмын редакторыг нээж байна…',
   'Opening workbook…': 'Ажлын номыг нээх…',
   'Opening…': 'Нээж байна…',
@@ -2586,7 +2598,7 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
   Question: 'Асуулт',
   'Questionnaire answered': 'Асуулт хариулт өгсөн',
   'Queued edits': 'Дараалалд буй засвар',
-  'Quick start': 'Түргэн эхлэл',
+  'Quick start': 'Түргэн эхлүүлэх',
   'Quick start: the interface and the basics': 'Хурдан эхлэх: интерфэйс ба үндсүүд',
   Quit: 'Гарах',
   'Quit GenOffice': 'GenOffice-г орхисон',
@@ -3991,6 +4003,8 @@ export const DRAFT_CYRILLIC_MESSAGES: Readonly<Record<string, string>> = {
   'Turn the server on first.': 'Серверийг эхлээд асаана уу.',
   'Turn ~/Downloads/report.md into a Word document':
     '~/Downloads/report.md-г Word баримт болгон хувиргах',
+  'Turning AI off keeps your sign-ins, keys, skills and settings; turning it back on brings everything back. Terminal commands and MCP keep working while AI is off.':
+    'AI-г унтраахад нэвтрэлт, түлхүүр, ур чадвар болон тохиргоо хадгалагдана. Дахин асаахад бүгдийг үргэлжлүүлэн ашиглаж болно. AI унтраалттай үед терминалын тушаал болон MCP ажилласаар байна.',
   'Turning a server off here affects only this conversation':
     'Серверийг эндээс унтраах нь зөвхөн энэ ярианд нөлөөлнө',
   'Turns meeting notes into minutes that show the decisions and action items.':

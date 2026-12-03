@@ -2,13 +2,27 @@
 
 ## Unreleased
 
+- Style Mongol bichig File menus with vertical command labels, horizontal shortcut keys and visible hover and focus states. Group HTML zoom controls and align the Settings integration steps in vertical cards.
+
+- Keep the Docs, Slides and EPUB File menus clickable in Mongol bichig and keep HTML zoom controls visible in narrow windows. Translate the main HWP and diagram controls in both Mongolian editions and the Settings integration overview in Mongol bichig.
+
+- Add a contributor skill to compare Mongol bichig and Mongolian Cyrillic translation gaps and verify both editions when changing UI text or in-app help.
+
+- Draw underlines on the right of Mongol bichig text in the vertical Docs editor.
+
+- Localize the Mongol bichig first-run guide, make Home shortcuts and editor choice cards more compact, and clarify Mongolian action labels.
+
+- Refine the Mongol bichig interface from first launch through Home, Settings and Help. Improve editor rails, restore bottom controls, and make document direction and HTML tool menus easier to use.
+
+- Use «Ашиглаж эхлэх» for the Mongolian Cyrillic Getting started help group and «Түргэн эхлүүлэх» for the Quick start article and Home section.
+
 - Expand the Mongolian Cyrillic interface preview across Home, Settings, menus and editors. Localize shared AI counts and report Cyrillic coverage independently.
 
 - Add a guided first-session help topic for every interface locale. Its six steps cover the window, switching to Mongolian, creating and saving a document, writing Mongol bichig vertically, exporting a PDF and working with tabs. Both Mongolian editions are drafts awaiting native-speaker review.
 
 - Add a globe button beside the window controls with a compact four-language tooltip, quick access to both Mongolian editions, English and Korean, and a submenu listing every language. The choice is saved for the current user.
 
-- Add a focused Playwright CLI check for Home settings and Mongolian DOCX editing in the built desktop app.
+- Add a focused Playwright CLI check for Home settings and Mongolian DOCX editing in the built desktop app, with a shared Playwright skill for contributors.
 
 - Fall back to plain file copies when Linux network mounts reject the platform copy operation. This covers shared atomic writes and copying images into HTML and Markdown document asset folders.
 - Improve DOCX compatibility with custom XML wrappers, literal dollar sequences in list labels and shape text, and images inserted into headers and footers.

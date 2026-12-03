@@ -1835,6 +1835,171 @@ body.vib .home {
 .file-search input::placeholder {
   color: var(--text-tertiary);
 }
+
+/* Home chrome has physical rails. Only the labels take the vertical text flow. */
+html:lang(mn-Mong) .home .quick-start {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+html:lang(mn-Mong) .home .quick-start > :is(.home-hero, .section-head) {
+  margin: 0;
+}
+
+html:lang(mn-Mong) .home .quick-start :is(.hero-title, .section-label) {
+  height: auto;
+  max-height: 176px;
+  padding: 6px 0;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+html:lang(mn-Mong) .home .quick-card {
+  grid-template-rows: 24px minmax(0, 1fr) 14px;
+  height: 132px;
+  padding: 8px 6px;
+  gap: 4px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+html:lang(mn-Mong) .home .quick-card > :first-child {
+  scale: 0.8;
+  align-self: center;
+}
+
+html:lang(mn-Mong) .home .quick-card:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+html:lang(mn-Mong) .home .quick-card:focus-visible {
+  outline-offset: -3px;
+}
+
+html:lang(mn-Mong) .home .quick-card [data-localized-caption] {
+  display: none;
+}
+
+html:lang(mn-Mong) .home .quick-card:has([data-localized-caption]) .quick-title-row {
+  padding: 0;
+}
+
+html:lang(mn-Mong) .home .quick-title-row {
+  align-items: stretch;
+  min-height: 0;
+}
+
+html:lang(mn-Mong) .home .quick-title {
+  height: calc(100% - 5px);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+html:lang(mn-Mong) .home .sidebar-nav .nav-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 400;
+}
+
+html:lang(mn-Mong) .home .sidebar .sidebar-nav .nav-item {
+  gap: 6px;
+  padding: 10px 5px;
+}
+
+html:lang(mn-Mong) .home .sidebar-nav .nav-label {
+  min-inline-size: 0;
+  flex-shrink: 1;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+html:lang(mn-Mong) .home .sidebar .account-btn {
+  writing-mode: horizontal-tb;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 14px;
+  height: 112px;
+  padding: 6px 8px;
+  gap: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+html:lang(mn-Mong) .home .account-text {
+  writing-mode: vertical-lr;
+  justify-content: center;
+  height: 100%;
+  min-inline-size: 0;
+}
+
+html:lang(mn-Mong) .home .account-name {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+html:lang(mn-Mong) .home .recents-toolbar {
+  top: -20px;
+}
+
+html:lang(mn-Mong) .home .recents-toolbar:has(> .toolbar-filters) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) minmax(180px, 280px);
+  grid-template-areas: 'heading filters search';
+  gap: 12px;
+}
+
+html:lang(mn-Mong) .home .recents-toolbar > .toolbar-filters {
+  grid-area: filters;
+}
+
+html:lang(mn-Mong) .home .recents-toolbar > .recents-heading {
+  grid-area: heading;
+  align-items: center;
+  gap: 6px;
+  transform: none;
+}
+
+html:lang(mn-Mong) .home .recents-toolbar > .file-search-group {
+  grid-area: search;
+  min-width: 0;
+  width: 100%;
+}
+
+html:lang(mn-Mong) .home .file-search {
+  min-width: 0;
+}
+
+html:lang(mn-Mong) .home .recents .filter-pill {
+  display: grid;
+  place-content: center;
+  height: 92px;
+}
+
+html:lang(mn-Mong) .home .filter-pill.active {
+  font-weight: 400;
+}
+
+@media (max-width: 1050px) {
+  html:lang(mn-Mong) .home .recents-toolbar:has(> .toolbar-filters) {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas: 'heading search' 'filters filters';
+  }
+}
+
+@media (max-width: 900px) {
+  html:lang(mn-Mong) .home .quick-cards {
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  }
+}
+
+html:lang(mn-Mong) .home .projects-panel .projects-title {
+  writing-mode: vertical-lr;
+  font-weight: 400;
+}
 .file-search input::-webkit-search-cancel-button {
   display: none;
 }

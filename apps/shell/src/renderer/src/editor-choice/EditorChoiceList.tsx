@@ -69,7 +69,13 @@ export function EditorChoiceList({
           return (
             <li key={item} className="ec-row" data-item={item} data-on={on}>
               <div className="ec-row-text">
-                <span className="ec-row-name" id={nameId}>
+                <span
+                  className="ec-row-name"
+                  id={nameId}
+                  data-mongol-label={
+                    lang === 'mn-Mong' && /\p{Script=Mongolian}/u.test(name) ? '' : undefined
+                  }
+                >
                   {name}
                 </span>
                 <span className="ec-row-hint">
@@ -88,6 +94,11 @@ export function EditorChoiceList({
                 type="button"
                 className="ec-switch"
                 role="switch"
+                data-tip={
+                  lang === 'mn-Mong'
+                    ? [name, formats ?? editorPickText(lang, 'itemPdfToolsHint')].join(' · ')
+                    : undefined
+                }
                 aria-checked={on}
                 aria-labelledby={nameId}
                 aria-describedby={last ? reasonId : undefined}

@@ -41,7 +41,7 @@ import {
 } from '@genoffice/ui'
 import { isSubscriptionProvider } from '@genoffice/ai-provider/browser'
 import type { AiSettings } from '@genoffice/ai-provider/browser'
-import { mongolianMessage, productName } from '@genoffice/i18n'
+import { productName } from '@genoffice/i18n'
 import { RELEASE_IS_BETA } from '../../shared/release-stage'
 import { fileCountLabel, visiblePageCount } from './counts'
 import { useI18n } from './locale'
@@ -1986,6 +1986,9 @@ export function Home({
             <button
               key={kind}
               className="quick-card"
+              data-tip={
+                lang === 'mn-Mong' ? `${t('pdfToolsCard')} · ${t('pdfToolsCardSub')}` : undefined
+              }
               onClick={() => void window.aiOfficePdfToolsHome.open()}
             >
               <FileBadge ext="pdf" size={30} />
@@ -1999,16 +2002,23 @@ export function Home({
               </span>
             </button>
           ) : (
-            <button key={kind} className="quick-card" onClick={() => void NEW_ITEM_ACTION[kind]()}>
+            <button
+              key={kind}
+              className="quick-card"
+              data-tip={
+                lang === 'mn-Mong'
+                  ? `${t(HOME_KIND_LABEL[kind].title)} · ${HOME_KIND_LABEL[kind].sub}`
+                  : undefined
+              }
+              onClick={() => void NEW_ITEM_ACTION[kind]()}
+            >
               <FileBadge ext={kind} size={30} />
               <span className="quick-text">
                 <span className="quick-title-row">
                   <span className="quick-title">{t(HOME_KIND_LABEL[kind].title)}</span>
                   {/* "AI Docs" already says it; the chip is for titles that do not */}
-                  {!/\bAI\b/.test(t(HOME_KIND_LABEL[kind].title)) && (
-                    <span className="ai-chip">
-                      {lang === 'mn-Mong' ? mongolianMessage(lang, 'AI').text : 'AI'}
-                    </span>
+                  {lang !== 'mn-Mong' && !/\bAI\b/.test(t(HOME_KIND_LABEL[kind].title)) && (
+                    <span className="ai-chip">AI</span>
                   )}
                 </span>
                 <span className="quick-sub">{HOME_KIND_LABEL[kind].sub}</span>
@@ -3174,8 +3184,14 @@ export function Home({
         <section className="quick-start" aria-label={t('secQuickStart')}>
           <div className="home-hero">
             <h1 className="hero-title">
-              {greeting}
-              <span className="hero-ask">{t(greetAskKey)}</span>
+              {lang === 'mn-Mong' ? (
+                t('secQuickStart')
+              ) : (
+                <>
+                  {greeting}
+                  <span className="hero-ask">{t(greetAskKey)}</span>
+                </>
+              )}
             </h1>
           </div>
           {renderQuickCards()}

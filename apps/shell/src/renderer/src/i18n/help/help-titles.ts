@@ -44,7 +44,7 @@ export type HelpTitleLang = (typeof HELP_TITLE_LANGS)[number]
 /** Sidebar group headings, per language. */
 const GROUP_TITLES: Record<HelpGroupId, Record<HelpTitleLang, string>> = {
   start: {
-    'mn-Cyrl': 'Эхлэх',
+    'mn-Cyrl': 'Ашиглаж эхлэх',
     'mn-Mong': 'ᠡᠬᠢᠯᠡᠯ',
     zh: '入门',
     'zh-TW': '入門',
@@ -153,7 +153,7 @@ const GROUP_TITLES: Record<HelpGroupId, Record<HelpTitleLang, string>> = {
  *  its bodies land in ./topics; until then the title falls back to English. */
 const TOPIC_TITLES: Record<string, Record<HelpTitleLang, string>> = {
   'getting-started': {
-    'mn-Cyrl': 'Түргэн эхлэл',
+    'mn-Cyrl': 'Түргэн эхлүүлэх',
     'mn-Mong': 'ᠲᠦᠷᠭᠡᠨ ᠡᠬᠢᠯᠡᠯ',
     zh: '快速入门：界面与基本操作',
     'zh-TW': '快速上手：介面與基本操作',

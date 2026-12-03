@@ -152,7 +152,8 @@ export function Ribbon(p: RibbonProps) {
                   p.onSave()
                 }}
               >
-                {t('save')} <span className="file-menu-key">Ctrl+S</span>
+                <span className="file-menu-label">{t('save')}</span>{' '}
+                <span className="file-menu-key">Ctrl+S</span>
               </button>
               <button
                 type="button"
@@ -164,7 +165,8 @@ export function Ribbon(p: RibbonProps) {
                   p.onSaveAs()
                 }}
               >
-                {t('saveAs')} <span className="file-menu-key">Ctrl+Shift+S</span>
+                <span className="file-menu-label">{t('saveAs')}</span>{' '}
+                <span className="file-menu-key">Ctrl+Shift+S</span>
               </button>
             </div>
           )}

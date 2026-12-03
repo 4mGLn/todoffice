@@ -87,9 +87,16 @@ test('Cyrillic language is applied when opening each editor from Home', async ()
         await expect(editor.locator('html')).toHaveAttribute('lang', htmlLang('mn-Cyrl'))
         if (kind === 'diagram') {
           await expect(editor.locator('.dg-frame')).toHaveAttribute('title', /Диаграм/i)
+          const diagram = editor.frameLocator('.dg-frame')
+          await expect(diagram.locator('html')).toHaveAttribute('lang', 'mn-Cyrl')
+          await expect(
+            diagram.locator('.geMenubar').getByText('Файл', { exact: true }),
+          ).toBeVisible()
         } else if (kind === 'hwp') {
-          await expect(editor.locator('.hwp-editor-host iframe')).toBeAttached()
-          await expect(editor.locator('.hwp-cover')).toHaveCount(0)
+          await expect(editor.locator('.hwp-app')).toHaveAttribute('data-phase', 'ready')
+          const studio = editor.frameLocator('.hwp-editor-host iframe')
+          await expect(studio.locator('html')).toHaveAttribute('lang', 'mn-Cyrl')
+          await expect(studio.getByText('Файл', { exact: true }).first()).toBeVisible()
         } else if (kind === 'sheets') {
           await expect(
             editor.locator('.ribbon-tabs').getByRole('button', { name: 'Нүүр', exact: true }),

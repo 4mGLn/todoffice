@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { type SectionSettings, type TextboxDisplay } from '@genoffice/docx-engine'
+import { Dropdown } from '@genoffice/ui'
 import { WRAP_OPTIONS } from './ContextMenu'
 import { MarginDialog, marginsFitPage, type PageMargins } from './MarginDialog'
 import { LengthInput } from './LengthInput'
@@ -137,6 +138,10 @@ export function paperSizeKeyOf(pageWidth: number, pageHeight: number): string | 
   return PAPER_SIZES.find((p) => Math.abs(p.w - w) <= 2 && Math.abs(p.h - h) <= 2)?.key ?? null
 }
 
+function layoutLabel(text: string) {
+  return <span data-mongol-script={/\p{Script=Mongolian}/u.test(text) || undefined}>{text}</span>
+}
+
 interface LayoutTabProps extends TabProps {
   section: SectionSettings | null
   onSection: (next: SectionSettings) => void
@@ -165,7 +170,7 @@ export function LayoutTab({
   mirrorMargins,
   onMirrorMargins,
 }: LayoutTabProps) {
-  const { t } = useI18n()
+  const { lang, t } = useI18n()
   /** ODT document: the features ODT switches off are disabled (odt-gate.ts) */
   const odtOff = useOdtSession()
   const { format } = useMeasurement()
@@ -173,6 +178,18 @@ export function LayoutTab({
   const enabled = hasDoc && !!section
   const [marginDialog, setMarginDialog] = useState(false)
   const [paperDialog, setPaperDialog] = useState(false)
+  const textDirection = section?.textDirection || 'lrTb'
+  const textDirections = [
+    { value: 'lrTb', label: t('layoutTextHorizontal') },
+    { value: 'tbLrV', label: t('layoutTextMongolBichig') },
+    { value: 'tbRl', label: t('layoutTextVerticalCjk') },
+  ]
+  if (!textDirections.some((option) => option.value === textDirection)) {
+    textDirections.push({ value: textDirection, label: textDirection })
+  }
+  const changeTextDirection = (value: string) => {
+    if (section) onSection({ ...section, textDirection: value })
+  }
   // Word's gallery captions; a mirrored preset reads inside/outside instead of left/right
   const marginCaption = (m: PageMargins & { mirror?: true }) =>
     `${t('ribbonMarginTop')} ${format(m.top)} · ${t('ribbonMarginBottom')} ${format(m.bottom)} · ${t(m.mirror ? 'ribbonMarginInside' : 'ribbonMarginLeft')} ${format(m.left)} · ${t(m.mirror ? 'ribbonMarginOutside' : 'ribbonMarginRight')} ${format(m.right)}`
@@ -286,7 +303,7 @@ export function LayoutTab({
     const bound = section?.pageWidth ?? 12240
     return (
       <label className="layout-num" data-tip={title}>
-        <span>{title}</span>
+        {layoutLabel(title)}
         <LengthInput
           key={fieldKey(attr)}
           value={twips}
@@ -309,7 +326,7 @@ export function LayoutTab({
     const shown = Math.round(twips / 20)
     return (
       <label className="layout-num" data-tip={title}>
-        <span>{title}</span>
+        {layoutLabel(title)}
         <input
           type="number"
           min={0}
@@ -599,25 +616,38 @@ export function LayoutTab({
               </div>
             )}
           </div>
-          <label className="layout-writing-direction">
-            <span>{t('layoutTextDirection')}</span>
-            <select
-              aria-label={t('layoutTextDirection')}
-              disabled={!enabled || odtOff}
-              value={section?.textDirection ?? 'lrTb'}
-              onChange={(event) => {
-                if (section) onSection({ ...section, textDirection: event.target.value })
-              }}
-            >
-              <option value="lrTb">{t('layoutTextHorizontal')}</option>
-              <option value="tbLrV">{t('layoutTextMongolBichig')}</option>
-              <option value="tbRl">{t('layoutTextVerticalCjk')}</option>
-              {section?.textDirection &&
-                !['lrTb', 'tbLrV', 'tbRl'].includes(section.textDirection) && (
-                  <option value={section.textDirection}>{section.textDirection}</option>
-                )}
-            </select>
-          </label>
+          {lang === 'mn-Mong' ? (
+            <div className="layout-writing-direction layout-writing-direction-mongol">
+              <span>{t('layoutTextDirection')}</span>
+              <Dropdown
+                ariaLabel={t('layoutTextDirection')}
+                className="layout-direction-select"
+                disabled={!enabled || odtOff}
+                value={textDirection}
+                onPick={changeTextDirection}
+                options={textDirections.map((option) => ({
+                  ...option,
+                  render: layoutLabel(option.label),
+                }))}
+              />
+            </div>
+          ) : (
+            <label className="layout-writing-direction">
+              <span>{t('layoutTextDirection')}</span>
+              <select
+                aria-label={t('layoutTextDirection')}
+                disabled={!enabled || odtOff}
+                value={textDirection}
+                onChange={(event) => changeTextDirection(event.target.value)}
+              >
+                {textDirections.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
         <div className="ribbon-group-label">{t('ribbonGroupPageSetup')}</div>
       </div>

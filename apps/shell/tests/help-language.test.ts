@@ -181,6 +181,16 @@ describe('the manual renders in the reader’s language', () => {
     expect(article?.style.writingMode).toBe('')
   })
 
+  it('uses distinct Cyrillic Mongolian labels for the start group and quick-start article', async () => {
+    const view = await render('mn-Cyrl', BODIES['mn-Cyrl']!)
+    const topic = view.querySelector('button.help-topic.active')
+    expect(topic?.closest('.help-group')?.querySelector('.help-group-title')?.textContent).toBe(
+      'Ашиглаж эхлэх',
+    )
+    expect(topic?.textContent?.trim()).toBe('Түргэн эхлүүлэх')
+    expect(heading(view)).toBe('Түргэн эхлүүлэх')
+  })
+
   it('resolves each topic body in the language asked for', async () => {
     for (const [lang, phrase] of Object.entries(BODIES) as Array<[Lang, string]>) {
       const body = await helpRegistry.helpBody(TOPIC, lang)

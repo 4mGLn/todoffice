@@ -1192,6 +1192,26 @@ const PATCHES = {
     find: '  "command.insert.comment.label": "Comments",',
     replace: '  "command.insert.comment.label": "Memo",',
   },
+  'studio-mongolian-catalog': {
+    file: /[\\/]rhwp-studio[\\/]src[\\/]i18n[\\/]index\.ts$/,
+    edits: [
+      {
+        find: "import enCatalog from './locales/en.ts';",
+        replace: [
+          "import enCatalog from './locales/en.ts';",
+          "import { applyMongolianStudioChrome, mongolianStudioLabels } from '@ieum/mongolian-ui';",
+        ].join('\n'),
+      },
+      {
+        find: "registerCatalog('en', enCatalog as Record<string, string>);",
+        replace: "registerCatalog('en', { ...enCatalog, ...mongolianStudioLabels });",
+      },
+      {
+        find: '  applyI18nToDom();',
+        replace: '  applyI18nToDom();\n  applyMongolianStudioChrome();',
+      },
+    ],
+  },
   'studio-table-props-border-bg': {
     file: /[\\/]rhwp-studio[\\/]src[\\/]ui[\\/]table-cell-props-dialog\.ts$/,
     edits: [
@@ -1883,6 +1903,7 @@ export const STUDIO_PATCHES = /** @type {const} */ ([
   'studio-easy-words-context-menu',
   'studio-memo-label-ko',
   'studio-memo-label-en',
+  'studio-mongolian-catalog',
   'studio-cell-block-paste',
   'studio-note-text',
   'studio-note-typing',
